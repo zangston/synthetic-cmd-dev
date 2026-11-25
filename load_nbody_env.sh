@@ -1,46 +1,124 @@
-module purge
-module load gcc/11.4.0
-module load openmpi/4.1.4
-module load python/3.11.4
 
-# only load these if you actually need compiled AMUSE/HDF5/CUDA later
-# module load cuda
-# module load hdf5
+#!/bin/bash
 
-source /home/wyz5rge/.venv/nbody/bin/activate
+# ============================================================
+# ASTR Synthetic CMD - Rivanna Environment
+# ============================================================
 
-# Project data
-export PROTOCLUSTER_DATA=/standard/Tan_JC/backup_protoclusters/multiples
+NBODY_ENV="/home/wyz5rge/.conda/envs/nbody-v2"
 
-# SPISEA model/data paths
-export PYSYN_CDBS=/home/wyz5rge/SPISEA/cdbs
-export SPISEA_MODELS=/home/wyz5rge/SPISEA
+# ------------------------------------------------------------
+# 1. Load Miniforge and activate Python environment
+# ------------------------------------------------------------
 
-# Source code paths.
-# Use case blocks so repeated "source load_nbody_env.sh" calls do not duplicate PYTHONPATH entries.
+# Only reinitialize Conda if the correct environment is not
+# already active with the correct Python interpreter.
+if [[ "${CONDA_PREFIX:-}" != "$NBODY_ENV" ]] ||
+   [[ "$(command -v python)" != "$NBODY_ENV/bin/python" ]]; then
+
+    # Deactivate existing Conda environment, if present
+    if type conda &>/dev/null; then
+        conda deactivate 2>/dev/null || true
+    fi
+
+    # Reset UVA modules
+    module purge || return 1
+    module load miniforge/26.9.4 || return 1
+
+    # Initialize Conda Bash integration
+    eval "$(conda shell.bash hook)" || return 1
+
+    # Activate nbody-v2
+    conda activate "$NBODY_ENV" || return 1
+fi
+
+# UVA Miniforge may place its Python 3.14 ahead of our Python
+# 3.11 in PATH. Ensure nbody-v2 always takes precedence.
+if [[ "${PATH%%:*}" != "$NBODY_ENV/bin" ]]; then
+    export PATH="$NBODY_ENV/bin:$PATH"
+fi
+
+hash -r
+
+# Verify the active Python environment
+if ! python - "$NBODY_ENV" <<'PY'
+import os
+import sys
+
+expected = os.path.realpath(sys.argv[1])
+actual = os.path.realpath(sys.prefix)
+
+if actual != expected:
+    print("ERROR: Incorrect Python environment")
+    print("Expected:", expected)
+    print("Actual:", actual)
+    sys.exit(1)
+PY
+then
+    return 1
+fi
+
+# ------------------------------------------------------------
+# 2. Simulation data
+# ------------------------------------------------------------
+
+export PROTOCLUSTER_DATA="/standard/Tan_JC/backup_protoclusters/multiples"
+
+# ------------------------------------------------------------
+# 3. SPISEA model and atmosphere data
+# ------------------------------------------------------------
+
+export PYSYN_CDBS="/home/wyz5rge/SPISEA/cdbs"
+export SPISEA_MODELS="/home/wyz5rge/SPISEA"
+
+# ------------------------------------------------------------
+# 4. Local Python source repositories
+# ------------------------------------------------------------
+
+# Add directories without duplicating existing PYTHONPATH entries
+add_pythonpath() {
+    case ":${PYTHONPATH:-}:" in
+        *":$1:"*) ;;
+        *) export PYTHONPATH="$1${PYTHONPATH:+:$PYTHONPATH}" ;;
+    esac
+}
 
 # SPISEA source code
-case ":$PYTHONPATH:" in
-    *":/home/wyz5rge/SPISEA:"*) ;;
-    *) export PYTHONPATH=/home/wyz5rge/SPISEA:$PYTHONPATH ;;
-esac
+add_pythonpath "/home/wyz5rge/SPISEA"
 
-# TurbulentClusterModel source code, needed for:
-# from nbody62spisea import converter
-case ":$PYTHONPATH:" in
-    *":/home/wyz5rge/TurbulentClusterModel:"*) ;;
-    *) export PYTHONPATH=/home/wyz5rge/TurbulentClusterModel:$PYTHONPATH ;;
-esac
+# TurbulentClusterModel
+# Enables: from nbody62spisea import converter
+add_pythonpath "/home/wyz5rge/TurbulentClusterModel"
 
-# CMD generator source code, needed for:
-# import interpolator
-case ":$PYTHONPATH:" in
-    *":/scratch/wyz5rge/synthetic-hr/cmd_generator:"*) ;;
-    *) export PYTHONPATH=/scratch/wyz5rge/synthetic-hr/cmd_generator:$PYTHONPATH ;;
-esac
+# Synthetic CMD generator
+# Enables: import interpolator
+add_pythonpath "/home/wyz5rge/synthetic-cmd-dev/cmd_generator"
 
-# Keep threaded numerical libraries from oversubscribing small jobs/login sessions.
-export OMP_NUM_THREADS=${OMP_NUM_THREADS:-1}
-export OPENBLAS_NUM_THREADS=${OPENBLAS_NUM_THREADS:-1}
-export MKL_NUM_THREADS=${MKL_NUM_THREADS:-1}
-export NUMEXPR_NUM_THREADS=${NUMEXPR_NUM_THREADS:-1}
+# Note: nbody6tools and AMUSE are installed directly
+# into nbody-v2, so they don't need PYTHONPATH entries.
+
+# ------------------------------------------------------------
+# 5. Numerical threading
+# ------------------------------------------------------------
+
+# Avoid unnecessary oversubscription during small jobs.
+# Override these variables before sourcing if needed.
+export OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}"
+export OPENBLAS_NUM_THREADS="${OPENBLAS_NUM_THREADS:-1}"
+export MKL_NUM_THREADS="${MKL_NUM_THREADS:-1}"
+export NUMEXPR_NUM_THREADS="${NUMEXPR_NUM_THREADS:-1}"
+
+# ------------------------------------------------------------
+# 6. Environment summary
+# ------------------------------------------------------------
+
+echo "=========================================="
+echo "ASTR Synthetic CMD Environment"
+echo "=========================================="
+echo "Python: $(command -v python)"
+python --version
+echo "Conda environment: ${CONDA_DEFAULT_ENV:-unknown}"
+echo "SPISEA models: $SPISEA_MODELS"
+echo "SPISEA CDBS: $PYSYN_CDBS"
+echo "Simulation data: $PROTOCLUSTER_DATA"
+echo "=========================================="
