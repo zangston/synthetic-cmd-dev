@@ -1,3 +1,5 @@
+# %%
+# Binary angular-resolution paper figures — 12–16 pt typography
 from pathlib import Path
 import warnings
 
@@ -9,6 +11,27 @@ from matplotlib.lines import Line2D
 
 from astropy.table import Column, Table
 from spisea import atmospheres, reddening, synthetic
+
+
+# ----------------------------------------------------------------------
+# Publication font sizes (consistent with the revised ensemble figures)
+# ----------------------------------------------------------------------
+FONT_AXIS = 14
+FONT_TICKS = 13
+FONT_PANEL_TITLE = 15
+FONT_FIG_TITLE = 16
+FONT_LEGEND = 12
+FONT_ANNOTATION = 13
+
+plt.rcParams.update({
+    "font.size": FONT_TICKS,
+    "axes.labelsize": FONT_AXIS,
+    "axes.titlesize": FONT_PANEL_TITLE,
+    "xtick.labelsize": FONT_TICKS,
+    "ytick.labelsize": FONT_TICKS,
+    "legend.fontsize": FONT_LEGEND,
+    "figure.titlesize": FONT_FIG_TITLE,
+})
 
 
 # ----------------------------------------------------------------------
@@ -143,7 +166,7 @@ PROJECTION_STYLE = {
 fig, axes = plt.subplots(
     2,
     3,
-    figsize=(15.0, 8.0),
+    figsize=(16.5, 9.2),
     sharex="col",
     constrained_layout=True,
 )
@@ -234,12 +257,14 @@ fig.legend(
     loc="upper center",
     ncol=5,
     frameon=False,
-    bbox_to_anchor=(0.5, 1.055),
+    bbox_to_anchor=(0.5, 1.035),
+    fontsize=FONT_LEGEND,
 )
 
 fig.suptitle(
     "Effect of Binary Angular Resolution on Synthetic CMD Spread",
-    y=1.07,
+    y=1.10,
+    fontsize=FONT_FIG_TITLE,
 )
 
 png_path = PAPER_DIR / "fig_binary_resolution_summary.png"
@@ -1610,8 +1635,8 @@ fig, axes = plt.subplots(
     nrows,
     3,
     figsize=(
-        12.5,
-        3.05 * nrows,
+        16.5,
+        3.65 * nrows,
     ),
     sharex=True,
     sharey=True,
@@ -1622,10 +1647,10 @@ fig, axes = plt.subplots(
 fig.subplots_adjust(
     left=0.085,
     right=0.985,
-    bottom=0.055,
-    top=0.895,
-    hspace=0.16,
-    wspace=0.08,
+    bottom=0.065,
+    top=0.875,
+    hspace=0.23,
+    wspace=0.12,
 )
 
 COLUMN_MODES = [
@@ -1678,7 +1703,7 @@ for row, time_myr in enumerate(
 
             ax.set_title(
                 COLUMN_TITLES[col],
-                fontsize=11,
+                fontsize=FONT_PANEL_TITLE,
                 pad=7,
             )
 
@@ -1694,7 +1719,7 @@ for row, time_myr in enumerate(
                 transform=ax.transAxes,
                 ha="left",
                 va="top",
-                fontsize=9,
+                fontsize=FONT_ANNOTATION,
                 bbox=dict(
                     facecolor="white",
                     edgecolor="none",
@@ -1801,7 +1826,7 @@ fig.legend(
         0.5,
         0.955,
     ),
-    fontsize=8.5,
+    fontsize=FONT_LEGEND,
     columnspacing=1.3,
     handletextpad=0.5,
 )
@@ -1810,7 +1835,7 @@ fig.legend(
 fig.suptitle(
     "Evolution of Binary Resolution in "
     "F182M-F200W vs. F200W",
-    fontsize=15,
+    fontsize=FONT_FIG_TITLE,
     y=0.988,
 )
 
@@ -1836,7 +1861,7 @@ fig.text(
     ),
     ha="center",
     va="center",
-    fontsize=9,
+    fontsize=FONT_ANNOTATION,
 )
 
 
