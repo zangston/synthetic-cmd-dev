@@ -20,6 +20,8 @@
 #       * H-R: fixed 3000, 3100, ..., 3600 K edges.
 #       * CMDs: six equal-width fixed COLOR bins between the 1 Myr colors
 #         corresponding to 3000 K and 3600 K.
+# - Typography is enlarged for manuscript legibility in all six figures.
+# - Spread versus intrinsic age spread uses a logarithmic x axis.
 # - Spread-vs-time and spread-vs-age-spread results are each generated as
 #   ONE all-diagram multipanel figure, not separate primary/secondary figures.
 # - The geometry/bin figure also overlays a representative interpolated cluster.
@@ -210,6 +212,19 @@ GENERATE_ENSEMBLE_AGE_RELATION_FIGURE = True
 SAVE_PDF_TOO = False
 SHOW_FIGURES = True
 FIG_DPI = 320
+
+# Paper figure typography.  The source used Matplotlib defaults (~10 pt),
+# which become noticeably smaller when the 12-inch multipanels are scaled
+# into the manuscript.  These values enlarge text by roughly one third.
+plt.rcParams.update({
+    "font.size": 14,
+    "axes.labelsize": 14,
+    "axes.titlesize": 15,
+    "xtick.labelsize": 13,
+    "ytick.labelsize": 13,
+    "legend.fontsize": 12,
+    "figure.titlesize": 16,
+})
 
 FIGURE_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -1400,7 +1415,7 @@ def plot_ensemble_age_spread_vs_time() -> plt.Figure:
     )
     axes[1].legend(
         frameon=False,
-        fontsize=8,
+        fontsize=12,
         ncol=2,
     )
 
@@ -1505,7 +1520,7 @@ def plot_ensemble_spread_vs_time_all_spaces() -> plt.Figure:
 
     axes[0, 1].legend(
         frameon=False,
-        fontsize=7.5,
+        fontsize=12,
         ncol=2,
     )
 
@@ -1550,6 +1565,14 @@ def plot_ensemble_spread_vs_age_spread_all_spaces() -> plt.Figure:
                     np.isclose(sub_sigma["epsilon_ff"], eff)
                 ].sort_values("snapshot_time_myr")
 
+                # A zero intrinsic age spread cannot be represented on a
+                # logarithmic x axis; omit only these nonpositive/invalid
+                # points from this visualization (no changes to analysis).
+                sub = sub.loc[
+                    np.isfinite(sub["mean_age_spread"])
+                    & (sub["mean_age_spread"] > 0)
+                    & np.isfinite(sub["mean"])
+                ]
                 if sub.empty:
                     continue
 
@@ -1579,11 +1602,12 @@ def plot_ensemble_spread_vs_age_spread_all_spaces() -> plt.Figure:
                     r"Intrinsic age spread $\Delta t_{90}$ [Myr]"
                 )
 
-            ax.grid(alpha=0.25)
+            ax.set_xscale("log")
+            ax.grid(alpha=0.25, which="both")
 
     axes[0, 1].legend(
         frameon=False,
-        fontsize=7.5,
+        fontsize=12,
         ncol=2,
     )
 
