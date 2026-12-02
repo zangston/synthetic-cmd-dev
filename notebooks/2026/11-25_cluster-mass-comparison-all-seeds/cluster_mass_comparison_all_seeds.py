@@ -48,6 +48,25 @@ from spisea import atmospheres, reddening, synthetic
 from nbody6tools import Reader
 from nbody62spisea import converter
 
+# Publication figure typography (matches the other revised plot scripts).
+# These settings change plots only, not the simulation/ensemble calculations.
+FONT_AXIS_LABEL = 14
+FONT_TICKS = 13
+FONT_PANEL_TITLE = 15
+FONT_FIGURE_TITLE = 16
+FONT_LEGEND = 12
+FONT_ANNOTATION = 13
+
+plt.rcParams.update({
+    'font.size': FONT_TICKS,
+    'axes.labelsize': FONT_AXIS_LABEL,
+    'axes.titlesize': FONT_PANEL_TITLE,
+    'xtick.labelsize': FONT_TICKS,
+    'ytick.labelsize': FONT_TICKS,
+    'legend.fontsize': FONT_LEGEND,
+    'figure.titlesize': FONT_FIGURE_TITLE,
+})
+
 sys.path.append('/home/wyz5rge/synthetic-cmd-dev/cmd_generator')
 import interpolator  # noqa: E402
 
@@ -854,7 +873,7 @@ def draw_spread(ax, ensemble, d, sigma):
         ax.fill_between(t, np.maximum(0.0, y - np.nan_to_num(sd)),
                         y + np.nan_to_num(sd), where=valid_sd,
                         color=color, alpha=0.16, linewidth=0)
-    ax.set_title(d.title, fontsize=10)
+    ax.set_title(d.title, fontsize=FONT_PANEL_TITLE)
     ax.set_ylabel(f'Spread [{unit(d)}]')
     ax.grid(alpha=0.22)
     ax.set_xlim(1.0, 20.0)
@@ -863,7 +882,7 @@ def draw_spread(ax, ensemble, d, sigma):
 
 def plot_spread_figures(ensemble):
     for sigma in SIGMA_DIR_CANDIDATES:
-        fig, axes = plt.subplots(2, 2, figsize=(13.4, 8.2),
+        fig, axes = plt.subplots(2, 2, figsize=(14.5, 9.4),
                                  sharex=True, constrained_layout=False)
         fig.subplots_adjust(left=0.08, right=0.98, bottom=0.08,
                             top=0.76, wspace=0.25, hspace=0.34)
@@ -875,13 +894,13 @@ def plot_spread_figures(ensemble):
                           label=rf'$M_{{\rm cl}}={m:,}\,M_\odot$')
                    for m in MASS_DIRECTORY]
         fig.legend(handles=handles, loc='upper center', bbox_to_anchor=(0.5, 0.90),
-                   ncol=3, frameon=False)
+                   ncol=3, frameon=False, fontsize=FONT_LEGEND)
         fig.suptitle(rf'Cluster-mass dependence, $\Sigma_{{\rm cloud}}={sigma:g}$ '
                      rf'g cm$^{{-2}}$, $\epsilon_{{\rm ff}}={EPSILON_FF:g}$'
-                     '\nMean across seeds; shading = ±1 sample SD', fontsize=13, y=0.98)
+                     '\nMean across seeds; shading = ±1 sample SD', fontsize=FONT_FIGURE_TITLE, y=0.98)
         save_fig(fig, f'spread_four_panel_{sigma_tag(sigma)}')
 
-    fig, axes = plt.subplots(2, 4, figsize=(19, 8.4),
+    fig, axes = plt.subplots(2, 4, figsize=(21.5, 10.0),
                              sharex=True, constrained_layout=False)
     fig.subplots_adjust(left=0.075, right=0.985, bottom=0.09,
                         top=0.76, wspace=0.32, hspace=0.33)
@@ -892,21 +911,21 @@ def plot_spread_figures(ensemble):
             if j == 0:
                 ax.text(-0.21, 0.5, rf'$\Sigma={sigma:g}$ g cm$^{{-2}}$',
                         va='center', ha='center', rotation=90,
-                        fontsize=12, transform=ax.transAxes)
+                        fontsize=FONT_ANNOTATION, transform=ax.transAxes)
             if ridx == 1:
                 ax.set_xlabel('Cluster time [Myr]')
     handles = [Line2D([0], [0], color=MASS_COLORS[m], marker='o', lw=2,
                       label=rf'$M_{{\rm cl}}={m:,}\,M_\odot$')
                for m in MASS_DIRECTORY]
     fig.legend(handles=handles, loc='upper center', bbox_to_anchor=(0.5, 0.90),
-               ncol=3, frameon=False)
+               ncol=3, frameon=False, fontsize=FONT_LEGEND)
     fig.suptitle(r'Spread vs. cluster age: $\epsilon_{\rm ff}=0.03$'
-                 '\nMean across seeds; shaded = ±1 sample SD', fontsize=14, y=0.98)
+                 '\nMean across seeds; shaded = ±1 sample SD', fontsize=FONT_FIGURE_TITLE, y=0.98)
     save_fig(fig, 'spread_combined_two_sigma_four_diagrams')
 
 
 def plot_coverage(ensemble):
-    fig, axes = plt.subplots(2, 2, figsize=(13, 7.8), constrained_layout=False,
+    fig, axes = plt.subplots(2, 2, figsize=(14.5, 9.2), constrained_layout=False,
                              sharex=True, sharey=True)
     fig.subplots_adjust(left=0.08, right=0.98, bottom=0.09,
                         top=0.77, wspace=0.24, hspace=0.35)
@@ -923,7 +942,7 @@ def plot_coverage(ensemble):
                 ax.plot(sub['snapshot_time_myr'], 100.0 * sub['fraction_all_six_bins'],
                         color=MASS_COLORS[mass],
                         ls='-' if np.isclose(sigma, 0.1) else '--', lw=1.5)
-        ax.set_title(d.title, fontsize=10)
+        ax.set_title(d.title, fontsize=FONT_PANEL_TITLE)
         ax.set_ylabel('Seeds with six valid bins [%]')
         ax.set_xlabel('Cluster time [Myr]')
         ax.grid(alpha=0.2)
@@ -933,8 +952,8 @@ def plot_coverage(ensemble):
     handles += [Line2D([0], [0], color='black', ls='-', label='Sigma=0.1'),
                 Line2D([0], [0], color='black', ls='--', label='Sigma=1.0')]
     fig.legend(handles=handles, loc='upper center', bbox_to_anchor=(0.5, 0.90),
-               ncol=5, frameon=False)
-    fig.suptitle('Coverage diagnostic: complete 6/6 spread bins', fontsize=13, y=0.98)
+               ncol=5, frameon=False, fontsize=FONT_LEGEND)
+    fig.suptitle('Coverage diagnostic: complete 6/6 spread bins', fontsize=FONT_FIGURE_TITLE, y=0.98)
     save_fig(fig, 'six_bin_metric_coverage')
 
 
@@ -973,7 +992,7 @@ def plot_ensemble_cmd_figures(mapping, ensemble):
     for sigma in SIGMA_DIR_CANDIDATES:
         fig, axes = plt.subplots(
             len(MASS_DIRECTORY), len(CMD_DISPLAY_TIMES_MYR),
-            figsize=(21, 10.2), sharex=True, sharey=True,
+            figsize=(24.0, 12.5), sharex=True, sharey=True,
             constrained_layout=True,
         )
         for i, mass in enumerate(MASS_DIRECTORY):
@@ -992,7 +1011,7 @@ def plot_ensemble_cmd_figures(mapping, ensemble):
                 ok = np.isfinite(xx) & np.isfinite(yy)
                 ax.plot(xx[ok], yy[ok], lw=1, color='#888888', alpha=0.9)
                 if i == 0:
-                    ax.set_title(f'{t:g} Myr', fontsize=10)
+                    ax.set_title(f'{t:g} Myr', fontsize=FONT_PANEL_TITLE)
                 if j == 0:
                     ax.set_ylabel(f'{mass:,} Msun\nF200W [mag]')
                 if i == len(MASS_DIRECTORY) - 1:
@@ -1003,7 +1022,7 @@ def plot_ensemble_cmd_figures(mapping, ensemble):
                 spread_str = f'{spread:.2f}' if np.isfinite(spread) else 'N/A'
                 ax.text(0.03, 0.96,
                         f'CMD seeds={n_seed}\nspread={spread_str} mag (n={n_metric})',
-                        transform=ax.transAxes, va='top', ha='left', fontsize=7,
+                        transform=ax.transAxes, va='top', ha='left', fontsize=FONT_ANNOTATION,
                         bbox={'facecolor': 'white', 'alpha': 0.85,
                               'edgecolor': 'none', 'pad': 2})
                 if not n_seed:
@@ -1017,12 +1036,13 @@ def plot_ensemble_cmd_figures(mapping, ensemble):
         sm.set_array([])
         cb = fig.colorbar(sm, ax=axes.ravel().tolist(), fraction=0.012, pad=0.012)
         cb.set_label('Mean probability per CMD bin (each seed normalized)')
+        cb.ax.tick_params(labelsize=FONT_TICKS)
         fig.suptitle(
             f'JWST F182M - F200W CMD evolution, '
             rf'$\Sigma_{{\rm cloud}}={sigma:g}$ g cm$^{{-2}}$, '
             rf'$\epsilon_{{\rm ff}}={EPSILON_FF:g}$'
             '\nEnsemble mean of unit-normalized CMD histograms; gray = snapshot-age isochrone',
-            fontsize=13,
+            fontsize=FONT_FIGURE_TITLE,
         )
         save_fig(fig, f'cmd_ensemble_mass_by_time_{sigma_tag(sigma)}')
 
@@ -1072,7 +1092,7 @@ def peak_ensemble_statistics(peak):
 
 
 def plot_peak_spread_vs_mass(peak_ensemble):
-    fig, axes = plt.subplots(2, 4, figsize=(18.5, 8.3),
+    fig, axes = plt.subplots(2, 4, figsize=(21.5, 10.0),
                              constrained_layout=False, sharex=True)
     fig.subplots_adjust(left=0.075, right=0.98, bottom=0.10,
                         top=0.85, wspace=0.36, hspace=0.34)
@@ -1102,7 +1122,7 @@ def plot_peak_spread_vs_mass(peak_ensemble):
             ax.set_xticklabels(['300', '3,000', '30,000'])
             ax.set_ylim(bottom=0)
             ax.grid(alpha=0.22)
-            ax.set_title(d.title, fontsize=10)
+            ax.set_title(d.title, fontsize=FONT_PANEL_TITLE)
             if j == 0:
                 ax.set_ylabel(rf'$\Sigma={sigma:g}$ g cm$^{{-2}}$'
                               '\nMean seed peak spread '
@@ -1112,7 +1132,7 @@ def plot_peak_spread_vs_mass(peak_ensemble):
             if i == 1:
                 ax.set_xlabel(r'$M_{\rm cl}$ [$M_\odot$]')
     fig.suptitle('Peak spread versus cluster mass\nMean of per-seed peaks;'
-                 ' error bars = ±1 sample SD', fontsize=13, y=0.98)
+                 ' error bars = ±1 sample SD', fontsize=FONT_FIGURE_TITLE, y=0.98)
     save_fig(fig, 'mean_peak_spread_vs_cluster_mass')
 
 
@@ -1122,7 +1142,7 @@ def plot_formation_duration_vs_mass(formation):
     ]
     stats = groups.agg(['mean', 'std', 'count']).reset_index()
     stats.to_csv(OUTPUT_DIR / 'formation_end_time_ensemble.csv', index=False)
-    fig, axes = plt.subplots(1, 2, figsize=(10.8, 4.3), constrained_layout=True,
+    fig, axes = plt.subplots(1, 2, figsize=(12.8, 5.4), constrained_layout=True,
                              sharey=True)
     for ax, sigma in zip(axes, SIGMA_DIR_CANDIDATES):
         sub = stats[np.isclose(stats['sigma_cloud_g_cm2'], sigma)]
@@ -1139,7 +1159,7 @@ def plot_formation_duration_vs_mass(formation):
         ax.grid(alpha=0.22)
     axes[0].set_ylabel('Last primordial system insertion time [Myr]')
     fig.suptitle('Duration of sampled star formation, mean ± sample SD',
-                 fontsize=12)
+                 fontsize=FONT_FIGURE_TITLE)
     save_fig(fig, 'formation_end_time_vs_cluster_mass')
 
 
