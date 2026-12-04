@@ -29,6 +29,12 @@
 # (L, Teff, logg, mag1, mag2). We call it for three FILTER PAIRS and combine
 # the results. The additional two calls are needed only for stars in the
 # 3000-3600 K band, which saves substantial time for M_cl=30000 Msun.
+#
+# Figure-only revisions in this version:
+#   - All figure text increased by 60% over the original paper script.
+#   - Spread plots use two-decimal-place y-axis tick labels.
+#   - Combined two-Sigma plot has adjusted H-R / Sigma label positions.
+#   - Larger spread legends with additional spacing above the subplots.
 
 # %%
 from __future__ import annotations
@@ -49,6 +55,7 @@ import matplotlib
 matplotlib.use('Agg')  # safe under jupyter-nbconvert / batch jobs
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
+from matplotlib.ticker import FormatStrFormatter
 from astropy.table import Column, Table
 import numpy as np
 import pandas as pd
@@ -97,7 +104,7 @@ ISO_AGES_MYR = np.arange(1.0, 20.0 + 0.25, 0.5)
 ISO_LOG_AGES = np.log10(ISO_AGES_MYR * 1e6)
 ANALYSIS_TIMES_MYR = np.arange(1.0, 20.0 + 0.25, 0.5)
 # Columns in the paper's mass x epoch CMD figures:
-DISPLAY_TIMES_MYR = (1.0, 2.0, 3.0, 5.0, 10.0, 20.0)
+DISPLAY_TIMES_MYR = (1.0, 5.0, 10.0, 20.0)
 SNAPSHOT_TIME_TOLERANCE_MYR = 0.26  # avoid silently reusing a distant snapshot
 
 TEFF_MIN_K = 3000.0
@@ -130,6 +137,10 @@ plt.rcParams.update({
     'pdf.fonttype': 42, 'ps.fonttype': 42,
     'savefig.facecolor': 'white',
 })
+
+# Scale all rendered figure text, including labels with explicit fontsize.
+# This is applied once in save_figure, rather than altering the raw metrics.
+FONT_SCALE = 1.60
 
 for folder in (OUTPUT_DIR, CACHE_DIR, ISO_CACHE_DIR):
     folder.mkdir(parents=True, exist_ok=True)
@@ -169,6 +180,10 @@ DIAGRAM_BY_KEY = {d.key: d for d in DIAGRAMS}
 
 
 def save_figure(fig, stem):
+    # Create tick text and other lazily drawn artists before applying scaling.
+    fig.canvas.draw()
+    for text_artist in fig.findobj(match=matplotlib.text.Text):
+        text_artist.set_fontsize(text_artist.get_fontsize() * FONT_SCALE)
     if SAVE_PNG:
         fig.savefig(OUTPUT_DIR / f'{stem}.png', dpi=300, bbox_inches='tight')
     if SAVE_PDF:
@@ -864,8 +879,12 @@ def plot_cmd_panel(ax, sigma, mass, t):
 
 for sigma, sigma_dir in SIGMA_DIRS.items():
     masses = list(MASS_DIRS)
-    fig, axes = plt.subplots(3, len(DISPLAY_TIMES_MYR), figsize=(18.0, 9.0),
-                             sharex=True, sharey=True)
+    fig, axes = plt.subplots(
+        3, len(DISPLAY_TIMES_MYR),
+        figsize=(13.5, 10.5),
+        sharex=True,
+        sharey=True,
+    )
     for r, mass in enumerate(masses):
         for c, t in enumerate(DISPLAY_TIMES_MYR):
             ax = axes[r, c]
@@ -896,7 +915,6 @@ for sigma, sigma_dir in SIGMA_DIRS.items():
     fig.subplots_adjust(left=0.075, right=0.99, bottom=0.07, top=0.865,
                         wspace=0.06, hspace=0.10)
     save_figure(fig, f'cmd_evolution_f182m_f200w_{sigma_dir}')
-
 
 # %% [markdown]
 # ## Publication figure 2: four spread metrics across both Sigmas
@@ -934,7 +952,10 @@ def draw_metric_curves(ax, sigma, diagram, show_ylabel=True):
     ax.set_xlabel('Cluster time [Myr]')
     if show_ylabel:
         ax.set_ylabel('Spread [dex]' if diagram.kind == 'hr' else 'Spread [mag]')
+        ax.yaxis.labelpad = 15  # Keep enlarged labels clear of 2-decimal ticks.
     ax.grid(alpha=0.20, lw=0.6)
+    # All spread panels: 0.00, 0.10, 0.20, etc., regardless of Sigma.
+    ax.yaxis.set_major_formatter(FormatStrFormatter('%.2f'))
 
 
 mass_handles = [
@@ -951,22 +972,43 @@ extra_handles = [
            label='Last stellar formation'),
 ]
 
-fig, axes = plt.subplots(2, len(DIAGRAMS), figsize=(17.0, 8.1), sharex=True)
+fig, axes = plt.subplots(2, len(DIAGRAMS), figsize=(20.0, 9.0), sharex=True)
 for r, sigma in enumerate(SIGMA_DIRS):
     for c, diagram in enumerate(DIAGRAMS):
         draw_metric_curves(axes[r, c], sigma, diagram)
-    axes[r, 0].text(-0.27, 0.5,
-                    rf'$\Sigma_{{\rm cloud}}={sigma:g}$' + '\n' +
-                    r'$\mathrm{g\,cm^{-2}}$',
-                    transform=axes[r, 0].transAxes, ha='center', va='center',
-                    rotation=90, fontsize=10)
-fig.suptitle('Cluster-mass dependence of CMD and H-R spread\n'
-             + rf'$\epsilon_{{\rm ff}}={EPSILON_FF:g}$; seed {SEED}',
-             y=0.995, fontsize=14)
-fig.legend(handles=mass_handles + extra_handles, loc='upper center',
-           bbox_to_anchor=(0.5, 0.912), ncol=6, frameon=False, fontsize=8)
-fig.subplots_adjust(left=0.105, right=0.985, bottom=0.08, top=0.83,
-                    wspace=0.29, hspace=0.31)
+
+    # Separate the H-R spread label from the two surface-density row labels.
+    axes[r, 0].yaxis.set_label_coords(-0.26, 0.5)
+    axes[r, 0].text(
+        -0.45, 0.5,
+        rf'$\Sigma_{{\rm cloud}}={sigma:g}$' + '\n' +
+        r'$\mathrm{g\,cm^{-2}}$',
+        transform=axes[r, 0].transAxes,
+        ha='center', va='center', rotation=90, fontsize=10,
+    )
+fig.suptitle(
+    'Cluster-mass dependence of CMD and H-R spread\n'
+    + rf'$\epsilon_{{\rm ff}}={EPSILON_FF:g}$; seed {SEED}',
+    x=0.578,
+    y=1.025,
+    fontsize=14,
+)
+
+fig.legend(
+    handles=mass_handles + extra_handles,
+    loc='upper center',
+    bbox_to_anchor=(0.578, 0.91),
+    ncol=6,
+    frameon=False,
+    fontsize=10,
+    borderpad=0.75,
+    labelspacing=0.65,
+    handletextpad=0.65,
+    columnspacing=1.1,
+    markerscale=1.3,
+)
+fig.subplots_adjust(left=0.17, right=0.985, bottom=0.08, top=0.77,
+                    wspace=0.40, hspace=0.33)
 save_figure(fig, 'spread_evolution_both_sigmas_2x4')
 
 for sigma, sigma_dir in SIGMA_DIRS.items():
@@ -976,10 +1018,16 @@ for sigma, sigma_dir in SIGMA_DIRS.items():
     fig.suptitle('Cluster-mass dependence of CMD and H-R spread\n'
                  + rf'$\Sigma_{{\rm cloud}}={sigma:g}\ \mathrm{{g\,cm^{{-2}}}}$; '
                  + rf'$\epsilon_{{\rm ff}}={EPSILON_FF:g}$; seed {SEED}',
-                 y=0.995, fontsize=13)
-    fig.legend(handles=mass_handles + extra_handles, loc='upper center',
-               bbox_to_anchor=(0.5, 0.91), ncol=3, frameon=False, fontsize=8)
-    fig.subplots_adjust(left=0.10, right=0.98, bottom=0.08, top=0.83,
+                 x=0.54, y=0.995, fontsize=13)
+    fig.legend(
+        handles=mass_handles + extra_handles,
+        loc='upper center', bbox_to_anchor=(0.54, 0.91),
+        ncol=3, frameon=False, fontsize=10,
+        borderpad=0.75, labelspacing=0.75,
+        handletextpad=0.65, columnspacing=1.1,
+        markerscale=1.3,
+    )
+    fig.subplots_adjust(left=0.10, right=0.98, bottom=0.08, top=0.73,
                         wspace=0.28, hspace=0.28)
     save_figure(fig, f'spread_evolution_{sigma_dir}_2x2')
 
