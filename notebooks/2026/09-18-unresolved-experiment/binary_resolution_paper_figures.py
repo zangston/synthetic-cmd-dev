@@ -16,12 +16,13 @@ from spisea import atmospheres, reddening, synthetic
 # ----------------------------------------------------------------------
 # Publication font sizes (consistent with the revised ensemble figures)
 # ----------------------------------------------------------------------
-FONT_AXIS = 14
-FONT_TICKS = 13
-FONT_PANEL_TITLE = 15
-FONT_FIG_TITLE = 16
-FONT_LEGEND = 12
-FONT_ANNOTATION = 13
+FONT_SCALE = 1.10
+FONT_AXIS = 14 * FONT_SCALE
+FONT_TICKS = 13 * FONT_SCALE
+FONT_PANEL_TITLE = 15 * FONT_SCALE
+FONT_FIG_TITLE = 16 * FONT_SCALE
+FONT_LEGEND = 12 * FONT_SCALE
+FONT_ANNOTATION = 13 * FONT_SCALE
 
 plt.rcParams.update({
     "font.size": FONT_TICKS,
@@ -257,13 +258,13 @@ fig.legend(
     loc="upper center",
     ncol=5,
     frameon=False,
-    bbox_to_anchor=(0.5, 1.035),
+    bbox_to_anchor=(0.5, 1.065),
     fontsize=FONT_LEGEND,
 )
 
 fig.suptitle(
     "Effect of Binary Angular Resolution on Synthetic CMD Spread",
-    y=1.10,
+    y=1.095,
     fontsize=FONT_FIG_TITLE,
 )
 
@@ -1824,7 +1825,7 @@ fig.legend(
     frameon=False,
     bbox_to_anchor=(
         0.5,
-        0.955,
+        0.980,
     ),
     fontsize=FONT_LEGEND,
     columnspacing=1.3,
@@ -1836,7 +1837,7 @@ fig.suptitle(
     "Evolution of Binary Resolution in "
     "F182M-F200W vs. F200W",
     fontsize=FONT_FIG_TITLE,
-    y=0.988,
+    y=1.015,
 )
 
 
