@@ -331,7 +331,7 @@ The interpretation of these diagrams is complicated by the fact that stars of di
 
 Observational effects introduce further complications. For example, in unresolved binary systems, the combined light of multiple stellar components are attributed to a single photometric source. These systems can appear brighter than individual stars of comparable mass and age, broadening the observed stellar sequence even without an increase in the intrinsic age spread \citep{HurleyTout1998,DaRio2010}. Additionally, effects such as extinction, photometric uncertainty, incompleteness, and background contamination can introduce additional CMD/H--R scatter \citep{DaRio2010,Reggiani2011}. Therefore, distinguishing these contributions from the broadening produced by an extended star-formation history is essential when interpreting observed young clusters.
 
-A useful approach to investigating these effects is forward modeling, in which a physically motivated simulation of cluster formation is transformed into the same observable parameter space used to study real stellar populations \citep{DaRio2010,Masegian2021}. Rather than inferring stellar ages independently from an observed diagram, forward modeling begins with a simulated population whose stellar masses, formation times, and dynamical history are known. Stellar-evolution models can then be used to predict the effective temperatures, luminosities, and photometric magnitudes of the simulated stars at successive stages of cluster evolution.
+A useful approach to investigating these effects is forward modeling, in which a physically motivated simulation of cluster formation is transformed into the same observable parameter space used to study real stellar populations \citep{DaRio2010}. Rather than inferring stellar ages independently from an observed diagram, forward modeling begins with a simulated population whose stellar masses, formation times, and dynamical history are known. Stellar-evolution models can then be used to predict the effective temperatures, luminosities, and photometric magnitudes of the simulated stars at successive stages of cluster evolution.
 
 This approach provides a direct connection between the physical parameters controlling cluster formation and the resulting stellar diagram morphology. It also permits controlled experiments in which individual formation parameters or observational assumptions are varied while other aspects of the stellar population are held fixed. By examining how the synthetic diagrams respond to these changes, one can determine which morphological features are associated with the underlying star-formation history and which arise from the choice of photometric representation or observational treatment.
 
@@ -353,7 +353,7 @@ We develop a forward-modeling framework that links protocluster formation simula
 
 The forward-modeling pipeline combines protocluster simulations from \citet{Farias2019} with synthetic photometry generated using SPISEA \citep{Hosek2020}. Stellar masses and ages extracted from Nbody6 simulations are interpolated onto a grid of theoretical isochrones. The resulting stellar populations are analyzed both in H--R space, using effective temperature and luminosity, and in several photometric CMD projections.
 
-Our primary analysis focuses on a suite of $3000\,M_\odot$ molecular clumps spanning two cloud surface densities and five star formation efficiencies per free-fall time. By analyzing multiple realizations of each parameter combination, we distinguish systematic changes in diagram morphology from stochastic variation between individual simulated clusters. We quantify the vertical spread of the stellar sequence in H--R space and in three CMD projections constructed using JWST and HST photometric filters, and compare these measurements with the intrinsic stellar age distributions of the simulated populations.
+Our primary analysis focuses on a suite of $3000\,M_\odot$ molecular clumps spanning two cloud surface densities and five star formation efficiencies per free-fall time. By analyzing multiple realizations of each parameter combination, we distinguish systematic changes in diagram morphology from stochastic variation between individual simulated clusters. We quantify the vertical spread of the stellar sequence in H--R space and in three CMD projections constructed using James Webb Space Telescope (JWST) and Hubble Space Telescope (HST) photometric filters, and compare these measurements with the intrinsic stellar age distributions of the simulated populations.
 
 We additionally investigate two effects that extend beyond the primary parameter ensemble. First, we compare representative simulations with initial clump masses of $300$, $3000$, and $30000\,M_\odot$ to examine how the characteristic mass scale of a forming cluster influences the development and magnitude of diagram spread. Second, we examine the observational consequences of binary angular resolution by comparing fully resolved, fully unresolved, and telescope-resolution-limited representations of the same simulated population. These experiments allow us to assess both the physical and observational contributions to the measured width of a young stellar sequence.
 
@@ -425,11 +425,11 @@ For ensemble measurements, all 20 realizations of a given $(\Sigma_{\rm cloud},\
 
 \subsection{Isochrone Grid Construction}
 
-Synthetic stellar populations are generated using SPISEA \citep{Hosek2020}. This follows the synthetic CMD framework of \citet{Zhang2024}, which interpolated simulated stellar masses and ages onto SPISEA isochrones to generate photometric diagrams. The analysis adopts the merged Baraffe--Pisa--Ekstr\"om--PARSEC evolutionary model grid used by the forward-modeling pipeline. Synthetic photometry is calculated with the BT-Settl 2015 stellar-atmosphere models.
+Synthetic stellar populations are generated using SPISEA \citep{Hosek2020}. This follows the synthetic CMD framework of \citet{Zhang2024}, which interpolated simulated stellar masses and ages onto SPISEA isochrones to generate photometric diagrams. \textcolor{blue}{The analysis adopts a modified version of the merged Baraffe--Pisa--Ekstr\"om--PARSEC evolutionary model grid packaged with SPISEA as described in \citet{Hosek2020}, whose lower mass bound is extended down to 0.01 $M_\odot$ according to the evolution model described in \citet{Baraffe2015}. This gives a final mass range of 0.01-120 $M_\odot$ and an age range of 1 Myr--12 Gyr.}  Synthetic photometry is calculated in the JWST F070W, F182M, and F200W filters and the HST F555W and F814W filters, using the BT-Settl 2015 stellar-atmosphere model \citep{Baraffe2015}.
 
-The isochrone grid spans ages from 1 to 20 Myr in intervals of 0.5 Myr. We assume solar metallicity, zero extinction ($A_{K_s}=0$), and a distance of 410 pc. The same stellar-evolution and photometric assumptions are held fixed throughout the simulation ensemble so that changes in diagram morphology arise from changes in the underlying simulated stellar population rather than from changes in the synthetic-observation model.
+%Joe - What is the stellar mass range covered by these combined isochrones and what happens to simulated stars outside this range? Can unresolved binaries with a combined luminosity be included while component masses are below the isochrone minimum mass, for example? It might be worth describing how the isochrones are merged and thus which isochrones contribute to different sections of the mass range.
 
-Photometry is generated in the JWST F070W, F182M, and F200W filters and the HST F555W and F814W filters. 
+The isochrone grid spans ages from 1 to 20 Myr in intervals of 0.5 Myr. We assume solar metallicity, zero extinction ($A_{K_s}=0$), and a distance of 410 pc. The same stellar evolution and photometric assumptions are held fixed throughout the simulation ensemble so that changes in diagram morphology arise from changes in the underlying simulated stellar population rather than from changes in the synthetic observation model.
 
 \subsection{Photometric Interpolation}
 
@@ -441,7 +441,7 @@ For each simulated star with mass $m$ and age $a$, stellar parameters and photom
     \item interpolate in age between the two mass-interpolated points.
 \end{enumerate}
 
-The resulting stellar properties include effective temperature, luminosity, surface gravity, and magnitudes in all selected filters. Stars younger than the minimum age represented by the stellar-evolution grid are evaluated at the youngest available grid age, while stars outside the supported upper age range are excluded.
+The resulting stellar properties include effective temperature, luminosity, surface gravity, and magnitudes in all selected filters. Stars younger than the minimum age represented by the interpolation grid are evaluated at the youngest available grid age, while stars outside the supported upper age range are excluded.
 
 The interpolation procedure is illustrated schematically in Figure~\ref{fig:iso-interp-example}.
 
@@ -494,7 +494,6 @@ Figure~\ref{fig:cmd-binaries} illustrates the limiting cases in which all binary
     \label{fig:cmd-binaries}
 \end{figure*}
 
-
 \subsubsection{Angular-Resolution Treatment}
 \label{sec:binary-resolution-method}
 The all-resolved and all-unresolved cases provide useful limiting examples, but a real observation generally lies between these extremes. We therefore perform an additional angular-resolution experiment to estimate which binary systems would be resolved by JWST or HST for a nearby young cluster.
@@ -523,7 +522,7 @@ For each current binary, the projected separation is calculated in three orthogo
 
 where $\lambda$ is the adopted observing wavelength and $D$ is the telescope primary-mirror diameter.
 
-The cluster is placed at a distance of 410 pc, approximately corresponding to the distance adopted for the Orion Nebula Cluster comparison. The angular Rayleigh limit is converted into a physical projected-separation threshold at this distance. 
+The cluster is placed at a distance of 410 pc, approximately corresponding to the distance adopted for the Orion Nebula Cluster (ONC) comparison \citep{Menten2007}. The angular Rayleigh limit is converted into a physical projected-separation threshold at this distance. 
 
 For each CMD, the longest-wavelength filter entering the diagram is used to define the resolution limit. The JWST
 $(F070W-F200W)$ versus F200W and
@@ -557,14 +556,16 @@ Together with the H--R diagram, these projections allow us to determine whether 
 \subsection{Definition of the Measurement Region}
 \label{sec:measurement-region}
 
-The morphology statistic is measured over a restricted portion of the low-mass pre--main-sequence population. A star is eligible for the diagram-spread analysis only when 3000 K $\leq T_{ eff} \leq$ 3600 K. The measurement geometry is fixed for all cluster ages and all simulations. This is motivated by \citet{Masegian2021}, which adopts the same measurement region and morphology statistic as a method of comparison to the Orion Nebula cluster, whose initial mass function peaks in the mass range corresponding to this range of effective temperature \citep{DaRio2016}. 
+The morphology statistic is measured over a restricted portion of the low-mass pre--main-sequence (PMS) population. A star is eligible for the diagram-spread analysis only when 3000 K $\leq T_{eff} \leq$ 3600 K. The measurement geometry is fixed for all cluster ages and all simulations. \textcolor{blue}{This $T_{eff}$ range is chosen to cover the corresponding mass range \textbf{(estimate)} containing the peak of the IMF \textbf{(IMF reference)}, providing a well--populated region of the HR diagram from which statistically robust distributions can be drawn within relatively narrow $T_{eff}$ bins, both from the synthetic populations and from nearby observed populations such as the ONC \citep{DaRio2016}. This $T_{eff}$/mass range also corresponds to low-mass PMS objects which take ~30--50 Myr \textbf{(check models for true values)} to evolve onto the main sequence, which allows for this approach to be applied to populations with an upper-limit age, and thus age spreads, of up to ~30-50 Myr, which includes the upper age step of 20 Myr we consider in the ensemble analysis in Section 3.11.}
 
-In H--R space, the interval from 3000 to 3600 K is divided directly into six 100 K bins,
+In H--R space, the interval from 3000K to 3600K is divided directly into six 100K bins,
 \begin{equation}
 3000,\ 3100,\ \ldots,\ 3600\ {\rm K}.
 \end{equation}
 
-The corresponding CMD binning is defined differently because color is a nonlinear function of effective temperature. For each CMD projection, the 1 Myr reference isochrone is used to determine the color corresponding to $T_{\rm eff}=3000$ K and the color corresponding to $T_{\rm eff}=3600$ K. The fixed color interval between these two values is then divided into six equal-width bins. These color boundaries are held fixed for every subsequent simulation snapshot and cluster age. Individual stars are assigned to the bins according to their actual interpolated color.
+\textcolor{blue}{Dividing the $T_{eff}$ region into bins of 100K allows us to investigate spread as a function of $T_{eff}$/Mass within the well-populated section of the HR diagram, but also reduces the effect of the curvature/nonlinearity of the isochrones (Fig.\ref{fig:analysis-geometry}, top-left panel) on an individual spread statistic for the entire 3000K $< T_{eff}<$ 3600K region. This is also important when comparing spreads in CMDs (Fig.\ref{fig:analysis-geometry}, other panels) where the shape/linearity of the isochrone varies between different photometric bands and colors (see Section \ref{sec:dependence-on-diagram-space}).}
+
+Furthermore, the corresponding CMD binning is defined differently because color is a nonlinear function of effective temperature. For each CMD projection, the 1 Myr reference isochrone is used to determine the color corresponding to $T_{\rm eff}=3000$ K and the color corresponding to $T_{\rm eff}=3600$ K. The fixed color interval between these two values is then divided into six equal-width bins. These color boundaries are held fixed for every subsequent simulation snapshot and cluster age. Individual stars are assigned to the bins according to their actual interpolated color.
 
 This procedure provides a common low-mass stellar interval across the different diagram spaces while avoiding age-dependent movement of the bin boundaries. Figure~\ref{fig:analysis-geometry} illustrates the isochrone geometry, representative stellar population, and fixed measurement boundaries used in each diagram.
 
@@ -575,7 +576,8 @@ This procedure provides a common low-mass stellar interval across the different 
     \label{fig:analysis-geometry}
 \end{figure*}
 
-\subsection{Dependence on Diagram Space \textbf{\textcolor{blue}{(possibly merge this with previous subsection)}}}
+\subsection{Dependence on Diagram Space \textbf{\textcolor{red}{(possibly merge this with previous subsection)}}}
+\label{sec:dependence-on-diagram-space}
 
 The same stellar population can have substantially different apparent morphology depending on the set of filters in which the color-magnitude diagrams are made. Figure~\ref{fig:analysis-geometry} compares the H--R diagram to the three CMD projections included in the ensemble analysis.
 
@@ -586,7 +588,12 @@ This motivates the use of a separately defined fixed color interval for each CMD
 \subsection{Diagram Morphology Quantification}
 \label{sec:spread-metric}
 
-We quantify the vertical extent of the stellar sequence using the separation between the lower and upper quartiles of the distribution in each horizontal bin. Motivated by \citet{Masegian2021}, who linked luminosity spread in synthetic H--R diagrams to intrinsic stellar age spread, we adapt this quartile-tail approach for both H--R and CMD space.
+We quantify the vertical extent of the stellar sequence using the separation between the mean values of the upper and lower quartiles of the distribution within each horizontal bin. 
+\textcolor{blue}{
+    This statistic characterizes the separation between the relatively bright and faint portions of the stellar population without relying exclusively on individual extreme values, as would be the case when using the full maximum-to-minimum range. It remains sensitive to the broadening of the stellar sequence associated with an extended star-formation history, although other physical and observational effects may also contribute to the measured spread.
+
+    As discussed in Section \ref{sec:measurement-region}, this measurement is performed separately within six fixed horizontal bins rather than across the entire selected temperature or color interval. This is necessary because the stellar sequence is generally sloped or curved, such that stars of different temperatures or colors have different luminosities or magnitudes even in a coeval population. Measuring the vertical dispersion across the entire interval would therefore conflate the intrinsic width of the sequence with its overall slope and curvature. By calculating the spread locally within each bin, we reduce this geometric contribution and more closely isolate the vertical distribution at approximately fixed temperature or color.
+}
 
 For a valid horizontal bin $j$, the 25th and 75th percentiles of the vertical coordinate are first calculated. We then compute the mean vertical coordinate of the stars in the lower quartile and the mean vertical coordinate of the stars in the upper quartile.
 
@@ -617,6 +624,10 @@ S
 \sum_{j=1}^{N_{\rm valid}}S_j.
 \end{equation}
 
+\textcolor{blue}{Averaging the spread across valid bins gives equal weight to the different portions of the selected temperature or color interval, rather than allowing the most densely populated bin to dominate the measurement. However, when some bins contain fewer than eight stars, the set of contributing bins may differ between snapshots or simulations. Because the local spread can vary with temperature or color, such differences in bin coverage may introduce additional variation into the measured statistic. This limitation is particularly relevant for sparsely populated snapshots and must be considered when comparing individual measurements. The fixed bin boundaries nevertheless provide a consistent measurement geometry across the simulation ensemble.}
+
+%Joe - perhaps it should explicitly explained why using the mean spread of valid bins is better than just calculating the spread for all stars within 3000 - 3600 K without binning at all? Also, if under-populated bins (<8 stars) can be left out, is there a possible bias when comparing age spread measurements where different bins have been included/rejected (e.g, extreme case where one measurement uses only 3000-3300K bins and another uses only 3300-3600K bins)? 
+
 Using the means of the outer quartiles suppresses sensitivity to individual outliers while retaining sensitivity to broadening of the stellar sequence. The fixed six-bin construction also ensures that the same portion of diagram space is sampled consistently across simulations and cluster ages.
 
 \subsection{Intrinsic Stellar Age Spread}
@@ -628,6 +639,10 @@ The intrinsic stellar age spread of each finite-formation simulation snapshot is
 t_{95}-t_5,
 \end{equation}
 where $t_{95}$ and $t_5$ are the 95th and 5th percentiles of the stellar-age distribution.
+
+\textcolor{blue}{This definition measures the age interval containing the central 90\% of the stellar population. We adopt a percentile-based interval rather than the full maximum-to-minimum age range to reduce sensitivity to individual stars at the extremes of the distribution, while retaining most of the population's formation history. The choice of the 5th and 95th percentiles represents a compromise between including a substantial fraction of the stellar population and avoiding excessive sensitivity to the sparsely populated tails. More extreme percentile boundaries, such as the 1st and 99th, would be more sensitive to the distribution tails and their sampling, whereas the 10th and 90th percentiles would characterize a narrower central portion of the population.}
+
+%Joe - Why 5th and 95th, rather than 10-90th or 1-99th? Is it more robust to outliers, robust to variation in total number of stars contributing, or approximately a particular confidence interval?
 
 The age percentiles are calculated from the full successfully interpolated stellar population in the snapshot, rather than only from the 3000--3600 K subset used for the diagram-spread measurement. This definition suppresses sensitivity to a small number of extreme-age stars while characterizing the duration represented by the bulk of the stellar population.
 
@@ -745,7 +760,7 @@ The simulation families occupy different regions of this relation because both $
 \begin{figure*}
     \centering
     \includegraphics[width=1\linewidth]{science-images/fig_ensemble_spread_vs_age_spread_all_spaces.png}
-    \caption{Ensemble diagram spread as a function of intrinsic stellar age spread $\Delta t_{90}$ for the H--R diagram and three CMD projections. Each sequence traces the evolution of a simulation family through cluster time. Larger intrinsic age spreads generally correspond to broader stellar sequences, with low-$\epsilon_{\rm ff}$ and low-$\Sigma_{\rm cloud}$ models preferentially occupying the high-spread region. Error bars indicate the realization-to-realization sample standard deviation. \textcolor{red}{AG: For this figure, you could try log-scale on the x-axis to check if that shows the high $\epsilon_{\rm ff}$ models better. They will stay as vertical lines, however the value of age-spread could become clearer to see.}}
+    \caption{Ensemble diagram spread as a function of intrinsic stellar age spread $\Delta t_{90}$ for the H--R diagram and three CMD projections. Each sequence traces the evolution of a simulation family through cluster time. Larger intrinsic age spreads generally correspond to broader stellar sequences, with low-$\epsilon_{\rm ff}$ and low-$\Sigma_{\rm cloud}$ models preferentially occupying the high-spread region. Error bars indicate the realization-to-realization sample standard deviation.}
     \label{fig:spread-vs-age-spread}
 \end{figure*}
 
@@ -779,7 +794,7 @@ Although the numerical value of the spread and the instrumental resolution thres
     $(F070W-F200W)$ versus F200W,
     $(F182M-F200W)$ versus F200W, and
     $(F555W-F814W)$ versus F814W.
-    Approximately 70--80\% of binary systems are unresolved for the representative cluster at 410 pc, causing the Rayleigh-limited spread to lie substantially closer to the all-unresolved limit than to the all-resolved limit. The three viewing projections produce similar results, indicating little dependence on viewing orientation. \textbf{\textcolor{red}{INCREASE FONT SIZE ON THIS FIGURE}}}
+    Approximately 70--80\% of binary systems are unresolved for the representative cluster at 410 pc, causing the Rayleigh-limited spread to lie substantially closer to the all-unresolved limit than to the all-resolved limit. The three viewing projections produce similar results, indicating little dependence on viewing orientation.}
     \label{fig:binary-resolution-summary}
 \end{figure*}
 
@@ -809,11 +824,16 @@ The time sequence also illustrates that binary resolution changes primarily the 
     binaries are dark blue, and dynamically formed binaries are dark red
     regardless of their resolution state. The Rayleigh-limited population
     visually resembles the all-unresolved limit because most binary systems
-    remain unresolved at the adopted distance of 410 pc. Also note the seldom appearances of dynamically formed binaries from snapshot to snapshot, which shows how rare and short-lived such systems are in these cluster simulations. This is consistent with \citet{Farias2023}, which finds that less than 1\% of binaries are dynamically formed in $3000 M_\odot$ cluster simulations. \textbf{\textcolor{red}{INCREASE LEGEND FONT SIZE ON THIS FIGURE}}}
+    remain unresolved at the adopted distance of 410 pc. Dynamically formed binaries appear infrequently in the time-evolution sequence, consistent with \citet{Farias2023}, who find that dynamically formed binaries constitute less than 1\% of the bound binary population in the $3000\,M_\odot$ cluster simulations. Their individual lifetimes are not quantified in the present analysis.}
     \label{fig:binary-resolution-time-evolution}
 \end{figure*}
 
-Together, Figures~\ref{fig:binary-resolution-summary} and \ref{fig:binary-resolution-time-evolution} show that unresolved multiplicity is an important systematic when interpreting the absolute value of a CMD-spread measurement. The quantitative spread curves demonstrate that binary blending produces an approximately additive offset, while the time-evolution CMDs show the stellar populations responsible for that offset. The physical trend with cluster evolution remains visible, but the observed sequence is broadened as binary components are combined into unresolved photometric sources. Consequently, synthetic and observed clusters should be compared using consistent assumptions about instrumental angular resolution and binary blending.
+Together, Figures~\ref{fig:binary-resolution-summary} and \ref{fig:binary-resolution-time-evolution} show that unresolved multiplicity is an important systematic when interpreting the absolute value of a CMD-spread measurement. The quantitative spread curves demonstrate that binary blending produces an approximately additive offset, while the time-evolution CMDs show the stellar populations responsible for that offset. The physical trend with cluster evolution remains visible, but the observed sequence is broadened as binary components are combined into unresolved photometric sources. Consequently, synthetic and observed clusters should be compared using consistent assumptions about instrumental angular resolution and binary blending. 
+
+\textcolor{blue}{
+The contribution of unresolved multiplicity is qualitatively similar across the three CMD projections considered here. As shown in Figure~\ref{fig:binary-resolution-summary}, the all-unresolved treatment produces a systematically larger spread than the all-resolved treatment in each photometric space, while the Rayleigh-limited cases remain closer to the all-unresolved limit. No individual filter combination exhibits an obviously reduced sensitivity to unresolved binaries. Although the absolute spread and the separation between the limiting curves depend on the photometric projection, the broad effect of binary blending is consistent across the JWST and HST CMDs. Thus, within the filter combinations examined here, changing the CMD projection alone does not appear to eliminate the additional broadening introduced by unresolved multiplicity.}
+
+%Joe - Is there any indication that spread measurements in certain filters are less affected by unresolved multiplicity, or are they all equally affected?
 
 \subsection{Dependence on Star Formation Efficiency and Cloud Surface Density}
 The ensemble results demonstrate that the diagram spread is sensitive to both principal cloud parameters explored in the simulation suite.
@@ -842,15 +862,19 @@ The same qualitative ordering appears at both $\Sigma_{\rm cloud}=0.1$ and $1.0\
     \centering
     \includegraphics[width=1\linewidth]
     {science-images/spread_evolution_both_sigmas.png}
-    \caption{Evolution of the quartile-tail diagram spread for representative $M_{\rm cl}=300$, $3000$, and $30000\,M_\odot$ simulations at fixed $\epsilon_{\rm ff}=0.03$. Results are shown for both $\Sigma_{\rm cloud}=0.1$ and $1.0\,{\rm g\,cm^{-2}}$ and for the H--R diagram and three CMD projections used in the main analysis. Each curve represents one simulation realization rather than an ensemble average. Increasing cluster mass shifts the development and peak of the diagram spread toward later times and generally produces a larger maximum spread, reflecting the longer formation timescale of the more massive clusters. \textbf{\textcolor{red}{INCREASE FONT SIZE ON THIS FIGURE}}}
+    \caption{Evolution of the quartile-tail diagram spread for representative $M_{\rm cl}=300$, $3000$, and $30000\,M_\odot$ simulations at fixed $\epsilon_{\rm ff}=0.03$. Results are shown for both $\Sigma_{\rm cloud}=0.1$ and $1.0\,{\rm g\,cm^{-2}}$ and for the H--R diagram and three CMD projections used in the main analysis. Each curve represents one simulation realization rather than an ensemble average. Increasing cluster mass shifts the development and peak of the diagram spread toward later times and generally produces a larger maximum spread, reflecting the longer formation timescale of the more massive clusters.}
     \label{fig:mass-spread-evolution}
 \end{figure*}
 
 The individual CMD evolution underlying these spread curves is shown in Appendix~\ref{app:mass-cmd-evolution}. In the more massive simulations, the stellar population remains distributed across a broader range of isochrone ages for a longer interval, visually demonstrating the extended formation history responsible for the delayed and enhanced spread.
 
-\textbf{\textcolor{red}{AG: The subsequent subsections could go to the Discussion section.}}
-\subsection{Implications for Synthetic CMD Diagnostics}
 
+
+
+
+\section{Discussion} \label{sec:discussion}
+
+\subsection{Implications for Synthetic CMD Diagnostics}
 The ensemble and sensitivity analyses establish a forward connection between cloud-scale star-formation parameters, cluster mass, intrinsic stellar age distributions, and observable diagram morphology. In the simulations considered here, lower $\epsilon_{\rm ff}$ and lower $\Sigma_{\rm cloud}$ both produce more extended star-formation histories and larger diagram spreads. The cluster-mass experiment additionally shows that, at fixed $\epsilon_{\rm ff}$ and $\Sigma_{\rm cloud}$, increasing $M_{\rm cl}$ lengthens the absolute formation timescale, delays the peak in diagram spread, and generally allows a larger maximum spread to develop. Thus, CMD or H--R diagram width should not be interpreted as depending on a single cluster-formation parameter in isolation.
 
 The correspondence is clearest when interpreted statistically across the simulation ensemble rather than from an individual snapshot. Stochastic differences between realizations and changes in isochrone geometry prevent the diagram width from serving as a unique one-to-one estimator of age spread at every epoch. Nevertheless, the persistence of the parameter ordering across H--R and multiple CMD projections shows that the width of the pre--main-sequence population contains measurable information about the underlying formation history.
@@ -859,6 +883,12 @@ The binary-resolution experiment further demonstrates that the absolute normaliz
 
 The forward-modeling framework therefore provides a basis for connecting observed CMD morphology to physically motivated cluster-formation models. However, the absolute CMD spread cannot be interpreted solely as a measure of intrinsic stellar age spread. Quantitative comparison with an observed cluster should reproduce the relevant instrumental angular resolution and binary treatment in addition to accounting for extinction, photometric uncertainty, completeness, and field contamination. The full simulation ensemble establishes the systematic dependence of diagram spread on $\epsilon_{\rm ff}$ and $\Sigma_{\rm cloud}$, while the binary-resolution experiment identifies unresolved multiplicity as an additional observational contribution to the measured spread.
 
+\subsection{Limitations \& Caveats}
+Several limitations remain in applying the present results directly to observed clusters. Our synthetic photometry assumes a common distance, solar metallicity, and zero extinction, and the ensemble analysis does not include observational photometric uncertainties, completeness effects, or field-star contamination. The binary-resolution experiment accounts for the projected separations of bound binary systems but does not model the blending of unrelated sources or the full instrumental point-spread function. These simplifications allow the effects of intrinsic cluster formation and binary multiplicity to be examined separately, but more complete synthetic observations will be required for quantitative comparisons with individual observed clusters.
+
+Future work can extend the framework by incorporating realistic extinction distributions, photometric uncertainties, crowding, and instrumental selection effects. A broader ensemble analysis across cluster mass would also allow the mass dependence identified here to be quantified statistically. Ultimately, these developments would support the comparison of observed young clusters with physically motivated synthetic populations, allowing their formation histories and underlying cloud conditions to be constrained using observable CMD morphology.
+
+The present study provides a forward-modeling foundation for such comparisons by establishing which features of synthetic pre--main-sequence diagrams are sensitive to the duration and physical conditions of cluster formation, and by identifying unresolved multiplicity as an important additional contribution to their observed width.
 
 
 
@@ -892,15 +922,9 @@ Taken together, these results establish that the vertical morphology of young st
 
 At the same time, our results demonstrate that diagram width is not a unique indicator of intrinsic stellar age spread. Different combinations of cloud surface density, star formation efficiency, and cluster mass can produce extended star-formation histories and consequently similar broadening of the stellar sequence. Furthermore, unresolved multiplicity modifies the absolute normalization of the measured CMD spread, while the geometry of the stellar evolutionary tracks determines how a given age distribution is expressed in different photometric systems. These effects must be considered when interpreting the observed width of a pre--main-sequence population.
 
-\textcolor{red}{AG: need to shorten the Conclusion and avoid repetition of statements.}
 
-\textcolor{red}{AG: Limitations and caveats can be added as a sub-section in Discussion section.}
 
-Several limitations remain in applying the present results directly to observed clusters. Our synthetic photometry assumes a common distance, solar metallicity, and zero extinction, and the ensemble analysis does not include observational photometric uncertainties, completeness effects, or field-star contamination. The binary-resolution experiment accounts for the projected separations of bound binary systems but does not model the blending of unrelated sources or the full instrumental point-spread function. These simplifications allow the effects of intrinsic cluster formation and binary multiplicity to be examined separately, but more complete synthetic observations will be required for quantitative comparisons with individual observed clusters.
 
-Future work can extend the framework by incorporating realistic extinction distributions, photometric uncertainties, crowding, and instrumental selection effects. A broader ensemble analysis across cluster mass would also allow the mass dependence identified here to be quantified statistically. Ultimately, these developments would support the comparison of observed young clusters with physically motivated synthetic populations, allowing their formation histories and underlying cloud conditions to be constrained using observable CMD morphology.
-
-The present study provides a forward-modeling foundation for such comparisons by establishing which features of synthetic pre--main-sequence diagrams are sensitive to the duration and physical conditions of cluster formation, and by identifying unresolved multiplicity as an important additional contribution to their observed width.
 
 %% IMPORTANT! The old "\acknowledgment" command has be depreciated. It was
 %% not robust enough to handle our new dual anonymous review requirements and
@@ -957,7 +981,7 @@ as $M_{\rm cl}$ increases.
     \centering
     \includegraphics[width=1\linewidth]
     {science-images/cmd_evolution_f182m_f200w_sigma0p1.png}
-    \caption{Time evolution of the $(F182M-F200W)$ versus F200W CMD for representative $M_{\rm cl}=300$, $3000$, and $30000\,M_\odot$ simulations with $\epsilon_{\rm ff}=0.03$ and $\Sigma_{\rm cloud}=0.1\,{\rm g\,cm^{-2}}$. The more massive simulations form their stellar populations over longer absolute timescales, causing the CMD to remain broadly distributed across the pre--main-sequence isochrones for a correspondingly longer interval. \textbf{\textcolor{red}{INCREASE FONT SIZE ON THIS FIGURE}}}
+    \caption{Time evolution of the $(F182M-F200W)$ versus F200W CMD for representative $M_{\rm cl}=300$, $3000$, and $30000\,M_\odot$ simulations with $\epsilon_{\rm ff}=0.03$ and $\Sigma_{\rm cloud}=0.1\,{\rm g\,cm^{-2}}$. The more massive simulations form their stellar populations over longer absolute timescales, causing the CMD to remain broadly distributed across the pre--main-sequence isochrones for a correspondingly longer interval.}
     \label{fig:mass-cmd-low-sigma}
 \end{figure*}
 
@@ -965,7 +989,7 @@ as $M_{\rm cl}$ increases.
     \centering
     \includegraphics[width=1\linewidth]
     {science-images/cmd_evolution_f182m_f200w_sigma1p0.png}
-    \caption{Same as Figure~\ref{fig:mass-cmd-low-sigma}, but for $\Sigma_{\rm cloud}=1.0\,{\rm g\,cm^{-2}}$. The absolute formation timescales are shorter than in the lower-surface-density models, but the same ordering with cluster mass remains visible: larger $M_{\rm cl}$ delays the evolution of the CMD and the time at which its largest vertical spread is reached. \textbf{\textcolor{red}{INCREASE FONT SIZE ON THIS FIGURE}}}
+    \caption{Same as Figure~\ref{fig:mass-cmd-low-sigma}, but for $\Sigma_{\rm cloud}=1.0\,{\rm g\,cm^{-2}}$. The absolute formation timescales are shorter than in the lower-surface-density models, but the same ordering with cluster mass remains visible: larger $M_{\rm cl}$ delays the evolution of the CMD and the time at which its largest vertical spread is reached.}
     \label{fig:mass-cmd-high-sigma}
 \end{figure*}
 
