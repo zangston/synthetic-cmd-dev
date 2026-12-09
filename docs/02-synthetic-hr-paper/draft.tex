@@ -278,8 +278,7 @@ Gothenburg, Sweden}
 The morphology of pre--main-sequence stellar populations in color--magnitude diagrams (CMDs) and Hertzsprung--Russell (H--R) diagrams provides a potential diagnostic of the star-formation histories of young stellar clusters. We investigate the relationship between the physical characteristics of a molecular clump and a resultant protocluster's CMD morphology using a forward-modeling framework that combines Nbody6 cluster formation simulations with synthetic photometry generated using SPISEA. We construct synthetic H--R diagrams and JWST/HST CMDs and quantify their vertical spread using a quartile-tail separation statistic.
 
 Analyzing a suite of simulations spanning two cloud surface densities ($\Sigma_{\rm cloud}$) and five star formation efficiencies per free-fall time ($\epsilon_{\rm ff}$), we find that lower $\epsilon_{\rm ff}$ and lower $\Sigma_{\rm cloud}$ produce longer formation timescales, larger intrinsic stellar age spreads, and broader stellar sequences. These trends persist across multiple photometric projections, although the measured spread depends on isochrone geometry. 
-% Add the following sentence back if we decide to include M_cl comparison
-% A comparison of $300$, $3000$, and $30000\,M_\odot$ protoclusters indicates that increasing cluster mass delays and generally increases the maximum diagram spread. 
+\textcolor{blue}{A separate cluster-mass ensemble comparison at fixed $\epsilon_{\rm ff}=0.03$, using all available realizations of $300$, $3000$, and $30000\,M_\odot$ clumps, shows that higher initial mass generally produces a later and larger maximum diagram spread. After star formation ends, the spread declines toward a filter- and isochrone-dependent baseline.} 
 We additionally find that unresolved binaries introduce an approximately additive increase in CMD spread without substantially changing its
 temporal evolution. At 410 pc, approximately 70--80\% of binary systems remain unresolved under the adopted JWST and HST resolution criteria.
 
@@ -355,7 +354,7 @@ The forward-modeling pipeline combines protocluster simulations from \citet{Fari
 
 Our primary analysis focuses on a suite of $3000\,M_\odot$ molecular clumps spanning two cloud surface densities and five star formation efficiencies per free-fall time. By analyzing multiple realizations of each parameter combination, we distinguish systematic changes in diagram morphology from stochastic variation between individual simulated clusters. We quantify the vertical spread of the stellar sequence in H--R space and in three CMD projections constructed using James Webb Space Telescope (JWST) and Hubble Space Telescope (HST) photometric filters, and compare these measurements with the intrinsic stellar age distributions of the simulated populations.
 
-We additionally investigate two effects that extend beyond the primary parameter ensemble. First, we compare representative simulations with initial clump masses of $300$, $3000$, and $30000\,M_\odot$ to examine how the characteristic mass scale of a forming cluster influences the development and magnitude of diagram spread. Second, we examine the observational consequences of binary angular resolution by comparing fully resolved, fully unresolved, and telescope-resolution-limited representations of the same simulated population. These experiments allow us to assess both the physical and observational contributions to the measured width of a young stellar sequence.
+\textcolor{blue}{We additionally investigate the dependence on initial clump mass with a second ensemble experiment covering $M_{\rm cl}=300$, $3000$, and $30000\,M_\odot$ at fixed $\epsilon_{\rm ff}=0.03$ and both cloud surface densities. All available realizations are included at each mass, allowing the mean spread evolution and seed-to-seed scatter to be compared rather than relying on one representative cluster.} Second, we examine the observational consequences of binary angular resolution by comparing fully resolved, fully unresolved, and telescope-resolution-limited representations of the same simulated population. These experiments allow us to assess both the physical and observational contributions to the measured width of a young stellar sequence.
 
 \subsection{Protocluster Simulations} \label{sec:protocluster-sims}
 
@@ -373,7 +372,7 @@ where $t_{\rm ff,0}$ is the initial free-fall time of the parent clump. Lower $\
 
 The simulations adopt a Kroupa initial mass function and initialize 50\% of stellar systems as primordial binaries. These systems subsequently undergo dynamical evolution, including binary disruption, exchanges, and the formation of new bound pairs through stellar encounters. Thus, the binary population at any given cluster time is not necessarily identical to the primordial population.
 
-Our primary ensemble analysis uses simulations with an initial clump mass of $M_{\rm cl}=3000\,M_\odot$. Additional targeted cluster-mass sensitivity tests use simulations with $M_{\rm cl}=300$, $3000$, and $30000\,M_\odot$, holding $\epsilon_{\rm ff}=0.03$ fixed and considering both $\Sigma_{\rm cloud}=0.1$ and $1.0\,{\rm g\,cm^{-2}}$.
+Our primary ensemble analysis uses simulations with an initial clump mass of $M_{\rm cl}=3000\,M_\odot$. \textcolor{blue}{The complementary cluster-mass ensemble uses $M_{\rm cl}=300$, $3000$, and $30000\,M_\odot$ at $\epsilon_{\rm ff}=0.03$ for both $\Sigma_{\rm cloud}=0.1$ and $1.0\,{\rm g\,cm^{-2}}$. Every available seed at each mass and surface density is included, with the $3000\,M_\odot$, $\epsilon_{\rm ff}=0.03$ simulations shared between the two experiments.}
 
 At a specified cluster time $t_{\rm cl}$, an Nbody6 snapshot is converted into a stellar population containing the masses and ages of the stars present at that epoch. These quantities form the input to the stellar-evolution and synthetic-photometry interpolation described below.
 
@@ -399,29 +398,36 @@ For a fixed cloud surface density, simulations with the same seed but different 
 
 For ensemble measurements, all 20 realizations of a given $(\Sigma_{\rm cloud},\epsilon_{\rm ff})$ combination are analyzed independently. We report the arithmetic mean across the contributing seeds, while the realization-to-realization scatter is characterized by the sample standard deviation. The resulting standard-deviation bands therefore represent stochastic variation between cluster realizations rather than uncertainty in the ensemble mean.
 
-\begin{deluxetable}{ccc}
-\tablecaption{$3000\,M_\odot$ Protocluster Simulation Grid. \textcolor{red}{Refer to Table 1 of same stellar clustering paper and add the relevant columns. Maybe only add $\epsilon_{\rm ff}$=0.03 lines for M300 and M30000 cases since we analyze them.}}
+\textcolor{blue}{For the cluster-mass comparison at $\epsilon_{\rm ff}=0.03$, the $300$, $3000$, and $30000\,M_\odot$ suites contain 200, 20, and 2 realizations, respectively, for each $\Sigma_{\rm cloud}$, as summarized in Table~\ref{tab:simulation-grid}. Thus, the mass comparison spans 444 realizations, of which 40 are also members of the primary $3000\,M_\odot$ ensemble. Taken together, the two experiments comprise 604 distinct simulated realizations. The unequal seed counts are retained rather than down-sampling the lower-mass suites.}
+
+\begin{deluxetable}{cccc}
+\tablecaption{\textcolor{blue}{Simulation Parameter Grid for the Primary and Cluster-Mass Ensembles}}
 \label{tab:simulation-grid}
 \tablehead{
-\colhead{$\Sigma_{\rm cloud}$ (${\rm g\,cm^{-2}}$)} &
-\colhead{$\epsilon_{\rm ff}$} &
-\colhead{Number of realizations}
+\colhead{\textcolor{blue}{$M_{\rm cl}$ ($M_\odot$)}} &
+\colhead{\textcolor{blue}{$\Sigma_{\rm cloud}$ ($\mathrm{g\,cm^{-2}}$)}} &
+\colhead{\textcolor{blue}{$\epsilon_{\rm ff}$}} &
+\colhead{\textcolor{blue}{Number of realizations}}
 }
 \startdata
-0.1 & 0.01 & 20 \\
-0.1 & 0.03 & 20 \\
-0.1 & 0.10 & 20 \\
-0.1 & 0.30 & 20 \\
-0.1 & 1.00 & 20 \\
-1.0 & 0.01 & 20 \\
-1.0 & 0.03 & 20 \\
-1.0 & 0.10 & 20 \\
-1.0 & 0.30 & 20 \\
-1.0 & 1.00 & 20 \\
+\textcolor{blue}{300} & \textcolor{blue}{0.1} & \textcolor{blue}{0.03} & \textcolor{blue}{200} \\
+\textcolor{blue}{300} & \textcolor{blue}{1.0} & \textcolor{blue}{0.03} & \textcolor{blue}{200} \\
+\textcolor{blue}{3,000} & \textcolor{blue}{0.1} & \textcolor{blue}{0.01} & \textcolor{blue}{20} \\
+\textcolor{blue}{3,000} & \textcolor{blue}{0.1} & \textcolor{blue}{0.03} & \textcolor{blue}{20} \\
+\textcolor{blue}{3,000} & \textcolor{blue}{0.1} & \textcolor{blue}{0.10} & \textcolor{blue}{20} \\
+\textcolor{blue}{3,000} & \textcolor{blue}{0.1} & \textcolor{blue}{0.30} & \textcolor{blue}{20} \\
+\textcolor{blue}{3,000} & \textcolor{blue}{0.1} & \textcolor{blue}{1.00} & \textcolor{blue}{20} \\
+\textcolor{blue}{3,000} & \textcolor{blue}{1.0} & \textcolor{blue}{0.01} & \textcolor{blue}{20} \\
+\textcolor{blue}{3,000} & \textcolor{blue}{1.0} & \textcolor{blue}{0.03} & \textcolor{blue}{20} \\
+\textcolor{blue}{3,000} & \textcolor{blue}{1.0} & \textcolor{blue}{0.10} & \textcolor{blue}{20} \\
+\textcolor{blue}{3,000} & \textcolor{blue}{1.0} & \textcolor{blue}{0.30} & \textcolor{blue}{20} \\
+\textcolor{blue}{3,000} & \textcolor{blue}{1.0} & \textcolor{blue}{1.00} & \textcolor{blue}{20} \\
+\textcolor{blue}{30,000} & \textcolor{blue}{0.1} & \textcolor{blue}{0.03} & \textcolor{blue}{2} \\
+\textcolor{blue}{30,000} & \textcolor{blue}{1.0} & \textcolor{blue}{0.03} & \textcolor{blue}{2} \\
 \enddata
 \end{deluxetable}
 
-% The full ensemble analysis presented in this work is based on the $M_{\rm cl}=3000\,M_\odot$ simulation suite. The additional $M_{\rm cl}=300$ and $30000\,M_\odot$ simulations are used only for the controlled mass-dependence experiment described below and are not incorporated into the multi-seed ensemble statistics.
+\textcolor{blue}{The $\epsilon_{\rm ff}$ dependence is evaluated with the 20-seed $3000\,M_\odot$ families, while the cluster-mass dependence is measured with all available seeds at each mass for $\epsilon_{\rm ff}=0.03$. The mass comparison is an independent ensemble statistic and does not pool stars or combine different clump masses into a single population.}
 
 \subsection{Isochrone Grid Construction}
 
@@ -591,7 +597,9 @@ This motivates the use of a separately defined fixed color interval for each CMD
 We quantify the vertical extent of the stellar sequence using the separation between the mean values of the upper and lower quartiles of the distribution within each horizontal bin. 
 \textcolor{blue}{
     This statistic characterizes the separation between the relatively bright and faint portions of the stellar population without relying exclusively on individual extreme values, as would be the case when using the full maximum-to-minimum range. It remains sensitive to the broadening of the stellar sequence associated with an extended star-formation history, although other physical and observational effects may also contribute to the measured spread.
+}
 
+\textcolor{blue}{
     As discussed in Section \ref{sec:measurement-region}, this measurement is performed separately within six fixed horizontal bins rather than across the entire selected temperature or color interval. This is necessary because the stellar sequence is generally sloped or curved, such that stars of different temperatures or colors have different luminosities or magnitudes even in a coeval population. Measuring the vertical dispersion across the entire interval would therefore conflate the intrinsic width of the sequence with its overall slope and curvature. By calculating the spread locally within each bin, we reduce this geometric contribution and more closely isolate the vertical distribution at approximately fixed temperature or color.
 }
 
@@ -660,27 +668,18 @@ For each $(\Sigma_{\rm cloud},\epsilon_{\rm ff})$ family, the measurements from 
 
 This ensemble treatment separates systematic trends with the cloud parameters from stochastic differences between individual realizations and allows the dependence of diagram morphology on $\epsilon_{\rm ff}$ and $\Sigma_{\rm cloud}$ to be evaluated across the complete simulation grid.
 
+\textcolor{blue}{The cluster-mass ensemble uses the same 1--20 Myr sampling and the same fixed six-bin spread definition, but aggregates an unequal number of seeds by mass. At each snapshot and for each diagram, a spread is calculated independently for every realization, followed by an equal-weight mean and sample standard deviation across seeds with finite measurements.}
+
 \subsection{Cluster-Mass Sensitivity Test}
 \label{sec:mass-test}
 
-In addition to the primary $M_{\rm cl}=3000\,M_\odot$ ensemble analysis, we perform a targeted experiment to isolate the effect of initial cluster mass on the evolution of diagram spread. We compare simulations with
+\textcolor{blue}{To determine how the initial mass scale of a forming clump affects diagram morphology, we compare complete ensembles at $M_{\rm cl}=300$, $3000$, and $30000\,M_\odot$. We hold $\epsilon_{\rm ff}=0.03$ fixed and analyze $\Sigma_{\rm cloud}=0.1$ and $1.0\,\mathrm{g\,cm^{-2}}$ separately. In each $(M_{\rm cl},\Sigma_{\rm cloud})$ family, we include all available realizations: 200 seeds for $300\,M_\odot$, 20 for $3000\,M_\odot$, and two for $30000\,M_\odot$.}
 
-\begin{equation}
-    M_{\rm cl} = 300,\ 3000,\ 30000\,M_\odot
-\end{equation}
+\textcolor{blue}{Every seed is processed independently at cluster times from 1 to 20 Myr in 0.5 Myr steps. We use the same stellar-evolution interpolation, H--R and three CMD definitions, 3000--3600 K eligibility criterion, fixed six-bin geometry, and quartile-tail spread metric as in the main experiment. A bin contributes only if it contains at least eight eligible stars, and a realization's spread is the mean over its valid bins; consequently, a measurement does not require all six bins to be populated. This is particularly relevant to the $300\,M_\odot$ populations, which can have fewer valid bins at a given snapshot. As in the original non-resolution-aware mass analysis, the stellar population is constructed from the current-system catalog, without flux-combining unresolved binary companions.}
 
-while fixing the star formation efficiency per free-fall time to $\epsilon_{\rm ff}=0.03$.
+\textcolor{blue}{For each mass, surface density, time, and diagram, we first calculate the spread for each seed and then take the arithmetic mean across the seeds with a finite spread measurement, assigning equal weight to each realization regardless of its number of stars. The scatter around the mean is the sample standard deviation (with $N-1$ in the denominator), not the standard error of the mean. The shaded bands therefore describe realization-to-realization variation, rather than uncertainty in the estimated ensemble mean. The number of contributing realizations may differ with snapshot time if a seed has no valid measurement.}
 
-The comparison is performed independently for $\Sigma_{\rm cloud}=0.1$ and $1.0\,{\rm g\,cm^{-2}}$.
-
-For each mass and surface density, one representative simulation realization is analyzed using the same stellar interpolation, diagram definitions, measurement region, and quartile-tail spread statistic used in the primary ensemble analysis. The purpose of this experiment is therefore not to measure the ensemble distribution at each cluster mass, but to determine whether a first-order systematic change in diagram morphology occurs when the mass scale of the forming cluster is varied while the other principal formation parameters are held fixed.
-
-A single realization is used at each mass because the number of available simulations differs substantially between the three mass suites. For each $(\Sigma_{\rm cloud},\epsilon_{\rm ff})$ combination, the $300\,M_\odot$ suite contains 200 realizations, the $3000\,M_\odot$ suite contains 20, and the $30000\,M_\odot$ suite contains only two. An all-realization comparison would therefore have strongly unequal sampling precision between the three mass scales. Conversely, restricting every mass to only two realizations would discard most of the available sampling at lower masses while still providing only a weak estimate of the realization variance at $30000\,M_\odot$.
-
-We consequently interpret the cluster-mass comparison as a qualitative sensitivity test rather than an ensemble measurement and do not attach realization-to-realization uncertainty bands to these curves. This treatment is also motivated by the relatively modest seed-to-seed scatter measured in the $3000\,M_\odot$ ensemble compared with the systematic differences observed between the three cluster masses.
-
-
-
+\textcolor{blue}{Unlike the earlier single-seed comparison, this approach uses the entire available ensemble at each mass and permits a direct assessment of how consistently the mass ordering appears across realizations. The unequal sample sizes nevertheless limit the precision of comparisons, especially for $30000\,M_\odot$, where the standard deviation is estimated from only two seeds per surface density. Furthermore, differences in the number of valid measurement bins can contribute to apparent spread variations in the sparsest clusters. We therefore interpret the mean trends as evidence of systematic mass dependence while retaining these sampling limitations when comparing absolute spread values and scatter.}
 
 
 \section{Results \& Analysis} \label{sec:results}
@@ -847,37 +846,33 @@ These trends are recovered after averaging over the full 20-seed ensembles and a
 \subsection{Dependence on Cluster Mass}
 \label{sec:mass-results}
 
-The primary ensemble analysis holds the initial cluster mass fixed at $M_{\rm cl}=3000\,M_\odot$. To determine whether the characteristic spread also depends on the mass scale of the forming system, we repeat the time-dependent spread analysis for representative $M_{\rm cl}=300$, $3000$, and $30000\,M_\odot$ simulations at fixed $\epsilon_{\rm ff}=0.03$. Figure~\ref{fig:mass-spread-evolution} shows the result for both cloud surface densities in H--R space and in the three CMD projections.
+\textcolor{blue}{The primary analysis varied $\epsilon_{\rm ff}$ and $\Sigma_{\rm cloud}$ at fixed $M_{\rm cl}=3000\,M_\odot$. We now compare ensembles of $300$, $3000$, and $30000\,M_\odot$ clumps at $\epsilon_{\rm ff}=0.03$ to examine the effect of initial cluster mass. Figure~\ref{fig:mass-spread-evolution} presents the equal-seed-weight mean quartile-tail spread as a function of cluster time for both surface densities and all four diagram spaces. The shaded regions show $\pm1$ sample standard deviation across contributing seeds, with 200, 20, and two available realizations per surface density at the three respective masses.}
 
-A systematic dependence on cluster mass is visible in both surface-density environments. Increasing $M_{\rm cl}$ shifts the development of the diagram spread toward later cluster times and generally allows the population to reach a larger maximum spread. The $300\,M_\odot$ simulations develop and reach their characteristic maximum spread earliest, the $3000\,M_\odot$ models evolve on an intermediate timescale, and the $30000\,M_\odot$ simulations continue building a broad stellar population for substantially longer. \textbf{\textcolor{blue}{This is due to the star cluster formation timescale ($t_\star$) scaling with $M_{\rm cl}$ in the Turbulent Clump Core Accretion models \citep{Farias2019}.}}
+\textcolor{blue}{A systematic mass dependence is visible in the ensemble means. At fixed $\epsilon_{\rm ff}$ and $\Sigma_{\rm cloud}$, the more massive systems generally attain a larger maximum diagram spread and reach that maximum later in their evolution. The $300\,M_\odot$ clusters tend to peak first, the $3000\,M_\odot$ systems occupy an intermediate timescale, and the $30000\,M_\odot$ systems develop their broadest stellar distributions latest. The same qualitative behavior is recovered in H--R space and in the three JWST/HST CMD projections, although the absolute amplitudes differ among diagrams.}
 
-This behavior follows naturally from the formation timescales of the underlying simulation models. At fixed $\Sigma_{\rm cloud}$ and $\epsilon_{\rm ff}$, increasing the total clump mass increases the characteristic time required to assemble the stellar population. Star formation therefore remains active for a longer absolute time in the more massive systems. Because stars continue to be introduced over this extended interval, the stellar population develops a larger absolute age spread before formation terminates, which in turn produces a broader vertical distribution in both H--R and CMD space.
+\textcolor{blue}{This ordering follows from the formation prescription of the underlying Nbody6 models. At fixed $\epsilon_{\rm ff}$ and $\Sigma_{\rm cloud}$, a more massive parent clump has a longer characteristic free-fall and star-formation timescale, $t_\star=(\epsilon/\epsilon_{\rm ff})t_{\rm ff,0}$ \citep{Farias2019}. The continued addition of stars over a longer interval increases the range of stellar ages present while formation is ongoing, allowing the diagram spread to grow for a longer time. In this respect the mass dependence is physically related to, but distinct from, the effect of reducing $\epsilon_{\rm ff}$: both extend star formation, but the former acts through the clump's characteristic dynamical timescale, whereas the latter changes the efficiency of star formation per free-fall time.}
 
-The mass dependence is therefore conceptually distinct from the
-$\epsilon_{\rm ff}$ dependence even though both act through the duration of star formation. Lowering $\epsilon_{\rm ff}$ prolongs star formation by reducing the rate at which gas is converted into stars per free-fall time, whereas increasing $M_{\rm cl}$ lengthens the characteristic physical formation timescale of the system at otherwise fixed parameters. Both effects can consequently increase the absolute stellar age spread and delay the time at which the maximum diagram spread is reached.
+\textcolor{blue}{After star formation has ended, the spread generally declines as the existing stellar population evolves, eventually approaching a flatter, nonzero baseline. The value of this baseline is not identical across diagrams because stellar evolutionary tracks have different slopes and curvature in H--R space and in the different photometric projections. Thus, although the formation history primarily determines the timing and magnitude of the broadening, isochrone geometry and filter selection continue to influence the measured spread even at later ages. This also explains why equal intrinsic age spreads need not translate into equal numerical values of the diagram-spread metric.}
 
-The same qualitative ordering appears at both $\Sigma_{\rm cloud}=0.1$ and $1.0\,{\rm g\,cm^{-2}}$, although the absolute timescales remain shorter for the higher-surface-density models. The consistency of the trend across the H--R diagram and all three CMD projections indicates that the mass dependence is not produced by a particular photometric transformation.
+\textcolor{blue}{The shaded bands characterize the variation across realizations and support comparison of ensemble behavior rather than isolated seeds. Their statistical interpretation is limited, however, by the strongly unequal ensemble sizes; in particular, the $30000\,M_\odot$ band is derived from only two seeds per surface density. At the opposite mass extreme, some $300\,M_\odot$ snapshots do not populate all six measurement bins above the eight-star threshold, so the global spread is averaged over the bins that remain valid. These considerations can affect the measured scatter or small-scale structure, but the dominant trend of later and generally higher peaks at larger masses is evident in the ensemble comparison.}
 
 \begin{figure*}
     \centering
     \includegraphics[width=1\linewidth]
-    {science-images/spread_evolution_both_sigmas.png}
-    \caption{Evolution of the quartile-tail diagram spread for representative $M_{\rm cl}=300$, $3000$, and $30000\,M_\odot$ simulations at fixed $\epsilon_{\rm ff}=0.03$. Results are shown for both $\Sigma_{\rm cloud}=0.1$ and $1.0\,{\rm g\,cm^{-2}}$ and for the H--R diagram and three CMD projections used in the main analysis. Each curve represents one simulation realization rather than an ensemble average. Increasing cluster mass shifts the development and peak of the diagram spread toward later times and generally produces a larger maximum spread, reflecting the longer formation timescale of the more massive clusters.}
+    {science-images/spread_evolut_both_sigmas_all_seeds.png}
+    \caption{\textcolor{blue}{Ensemble evolution of the quartile-tail spread for $M_{\rm cl}=300$, $3000$, and $30000\,M_\odot$ at fixed $\epsilon_{\rm ff}=0.03$, shown for $\Sigma_{\rm cloud}=0.1$ and $1.0\,\mathrm{g\,cm^{-2}}$ in the H--R diagram and three CMD projections. Blue, orange, and green curves correspond to the three increasing clump masses. Solid lines give the equal-weight mean of finite per-seed spread measurements, and shaded regions show $\pm1$ sample standard deviation across contributing seeds (not the standard error). Each surface-density family contains up to 200, 20, and two realizations for the respective masses. The larger-mass ensembles generally reach higher maximum spreads at later cluster times; after star formation ceases, the spread decreases toward a filter- and isochrone-dependent baseline. The spread metric averages only bins containing at least eight eligible stars, so sparse realizations may have fewer than six contributing bins.}}
     \label{fig:mass-spread-evolution}
 \end{figure*}
 
-The individual CMD evolution underlying these spread curves is shown in Appendix~\ref{app:mass-cmd-evolution}. In the more massive simulations, the stellar population remains distributed across a broader range of isochrone ages for a longer interval, visually demonstrating the extended formation history responsible for the delayed and enhanced spread.
-
-
-
+\textcolor{blue}{The single-realization CMD sequences in Appendix~\ref{app:mass-cmd-evolution} illustrate how these trends appear in the underlying stellar populations. Those appendix figures are representative seed-00 visualizations, not additional ensemble averages; the ensemble evidence for the mass dependence is provided by Figure~\ref{fig:mass-spread-evolution}.}
 
 
 \section{Discussion} \label{sec:discussion}
 
 \subsection{Implications for Synthetic CMD Diagnostics}
-The ensemble and sensitivity analyses establish a forward connection between cloud-scale star-formation parameters, cluster mass, intrinsic stellar age distributions, and observable diagram morphology. In the simulations considered here, lower $\epsilon_{\rm ff}$ and lower $\Sigma_{\rm cloud}$ both produce more extended star-formation histories and larger diagram spreads. The cluster-mass experiment additionally shows that, at fixed $\epsilon_{\rm ff}$ and $\Sigma_{\rm cloud}$, increasing $M_{\rm cl}$ lengthens the absolute formation timescale, delays the peak in diagram spread, and generally allows a larger maximum spread to develop. Thus, CMD or H--R diagram width should not be interpreted as depending on a single cluster-formation parameter in isolation.
+The ensemble and sensitivity analyses establish a forward connection between cloud-scale star-formation parameters, cluster mass, intrinsic stellar age distributions, and observable diagram morphology. In the simulations considered here, lower $\epsilon_{\rm ff}$ and lower $\Sigma_{\rm cloud}$ both produce more extended star-formation histories and larger diagram spreads. \textcolor{blue}{The completed cluster-mass ensemble comparison shows that, at fixed $\epsilon_{\rm ff}$ and $\Sigma_{\rm cloud}$, larger $M_{\rm cl}$ generally delays and enhances the peak spread. Once star formation ends, the mean spread declines before approaching a baseline whose absolute value remains dependent on filter choice and evolutionary-track geometry. The persistence of this pattern in the ensemble means, rather than only in a representative seed, strengthens the evidence for an underlying mass dependence.} Thus, CMD or H--R diagram width should not be interpreted as depending on a single cluster-formation parameter in isolation.
 
-The correspondence is clearest when interpreted statistically across the simulation ensemble rather than from an individual snapshot. Stochastic differences between realizations and changes in isochrone geometry prevent the diagram width from serving as a unique one-to-one estimator of age spread at every epoch. Nevertheless, the persistence of the parameter ordering across H--R and multiple CMD projections shows that the width of the pre--main-sequence population contains measurable information about the underlying formation history.
+The correspondence is clearest when interpreted statistically across the simulation ensemble rather than from an individual snapshot. Stochastic differences between realizations and changes in isochrone geometry prevent the diagram width from serving as a unique one-to-one estimator of age spread at every epoch. \textcolor{blue}{The cluster-mass ensembles further show that the interpretation of the spread can depend on sample size: two seeds offer only a limited estimate of the high-mass scatter, while sparsely populated low-mass snapshots may contribute fewer than six valid bins.} Nevertheless, the persistence of the parameter ordering across H--R and multiple CMD projections shows that the width of the pre--main-sequence population contains measurable information about the underlying formation history.
 
 The binary-resolution experiment further demonstrates that the absolute normalization of the CMD-spread statistic depends on observational angular resolution. Unresolved binaries increase the measured spread by an approximately additive offset while leaving the broad temporal behavior largely unchanged. For the representative cluster placed at 410 pc, the majority of binary systems remain unresolved under the adopted JWST and HST Rayleigh criteria, causing the predicted spread to lie considerably closer to the all-unresolved than to the all-resolved limiting case. The weak dependence on viewing projection suggests that, for this realization, the fraction of binaries that are unresolved is substantially more important than the particular orientation from which the cluster is observed.
 
@@ -886,7 +881,7 @@ The forward-modeling framework therefore provides a basis for connecting observe
 \subsection{Limitations \& Caveats}
 Several limitations remain in applying the present results directly to observed clusters. Our synthetic photometry assumes a common distance, solar metallicity, and zero extinction, and the ensemble analysis does not include observational photometric uncertainties, completeness effects, or field-star contamination. The binary-resolution experiment accounts for the projected separations of bound binary systems but does not model the blending of unrelated sources or the full instrumental point-spread function. These simplifications allow the effects of intrinsic cluster formation and binary multiplicity to be examined separately, but more complete synthetic observations will be required for quantitative comparisons with individual observed clusters.
 
-Future work can extend the framework by incorporating realistic extinction distributions, photometric uncertainties, crowding, and instrumental selection effects. A broader ensemble analysis across cluster mass would also allow the mass dependence identified here to be quantified statistically. Ultimately, these developments would support the comparison of observed young clusters with physically motivated synthetic populations, allowing their formation histories and underlying cloud conditions to be constrained using observable CMD morphology.
+Future work can extend the framework by incorporating realistic extinction distributions, photometric uncertainties, crowding, and instrumental selection effects. \textcolor{blue}{Although the present cluster-mass comparison includes every available realization, additional high-mass simulations would improve the estimate of realization-to-realization scatter at $M_{\rm cl}=30000\,M_\odot$. A sensitivity analysis of the minimum eight-star bin occupancy and of the requirement for complete bin coverage would also help quantify sampling effects in the $300\,M_\odot$ populations.} Ultimately, these developments would support the comparison of observed young clusters with physically motivated synthetic populations, allowing their formation histories and underlying cloud conditions to be constrained using observable CMD morphology.
 
 The present study provides a forward-modeling foundation for such comparisons by establishing which features of synthetic pre--main-sequence diagrams are sensitive to the duration and physical conditions of cluster formation, and by identifying unresolved multiplicity as an important additional contribution to their observed width.
 
@@ -898,7 +893,7 @@ The present study provides a forward-modeling foundation for such comparisons by
 
 We have investigated the relationship between protocluster formation histories and the morphology of synthetic color--magnitude and Hertzsprung--Russell diagrams. By combining Nbody6 simulations of forming stellar clusters with stellar-evolution models and synthetic photometry generated using SPISEA, we have developed a forward-modeling framework that connects the physical parameters governing cluster formation to the observable distribution of pre--main-sequence stars on CMDs and H--R diagrams.
 
-Our primary analysis considered 200 simulations of $3000\,M_\odot$ molecular clumps spanning two cloud surface densities and five star formation efficiencies per free-fall time. We quantified the vertical extent of the stellar sequences using a quartile-tail spread statistic measured over a fixed low-mass region of each diagram. Comparing these measurements with the intrinsic stellar age distributions revealed several principal results:
+Our primary analysis considered 200 simulations of $3000\,M_\odot$ molecular clumps spanning two cloud surface densities and five star formation efficiencies per free-fall time. \textcolor{blue}{We additionally analyzed a 444-realization cluster-mass ensemble at fixed $\epsilon_{\rm ff}=0.03$, with 40 realizations shared between the two experiments.} We quantified the vertical extent of the stellar sequences using a quartile-tail spread statistic measured over a fixed low-mass region of each diagram. Comparing these measurements with the intrinsic stellar age distributions revealed several principal results:
 
 \begin{enumerate}
 
@@ -910,9 +905,7 @@ Our primary analysis considered 200 simulations of $3000\,M_\odot$ molecular clu
     % \item \textbf{The relationship between intrinsic age spread and diagram width persists across different photometric representations.} 
     % The H--R diagram and the three synthetic CMD projections exhibit consistent qualitative trends with the underlying stellar age distribution. However, the absolute value and detailed time dependence of the measured spread differ between diagram spaces because of the nonlinear transformation of pre--main-sequence evolutionary tracks into photometric coordinates. Consequently, diagram spreads measured in different filter combinations are not directly interchangeable.
 
-    \item \textbf{Increasing cluster mass
-    generally increases the maximum diagram
-    spread and delays its development.} A targeted comparison of representative $300$, $3000$, and $30000\,M_\odot$ simulations at fixed $\epsilon_{\rm ff}=0.03$ indicates that more massive protoclusters develop broader stellar populations over longer absolute timescales. This behavior is consistent with the longer formation timescales of more massive molecular clumps at fixed cloud surface density and star formation efficiency. Because this experiment uses one realization per mass and surface density, the result is interpreted as a qualitative sensitivity test rather than an ensemble constraint on the mass dependence.
+    \item \textcolor{blue}{\textbf{Increasing cluster mass generally increases the maximum diagram spread and delays its development.} Across all available $300$, $3000$, and $30000\,M_\odot$ realizations at $\epsilon_{\rm ff}=0.03$, the ensemble mean spread typically peaks later and at a larger amplitude for more massive clumps, consistent with their longer star-formation timescales. After formation ends, the spread declines toward a later-time baseline set in part by the stellar-evolution tracks and chosen photometric projection. The available samples comprise 200, 20, and two seeds per mass and surface density, so the high-mass estimate of realization scatter is necessarily limited.}
 
     \item \textbf{Unresolved binary systems increase the measured CMD spread without substantially altering its overall temporal evolution.} Combining the light of binary components shifts unresolved systems toward brighter magnitudes and introduces an approximately additive contribution to the quartile-tail spread statistic. For a representative simulated cluster at 410 pc, approximately 70--80\% of current binary systems remain unresolved under the adopted JWST and HST Rayleigh criteria. The resulting spread curves lie substantially closer to the all-unresolved limit than to the all-resolved limit, while showing little dependence on the viewing projection.
 
@@ -964,24 +957,15 @@ At the same time, our results demonstrate that diagram width is not a unique ind
 \section{Cluster-Mass CMD Evolution}
 \label{app:mass-cmd-evolution}
 
-Figures~\ref{fig:mass-cmd-low-sigma} and
-\ref{fig:mass-cmd-high-sigma} show the underlying CMD evolution for the
-cluster-mass sensitivity experiment described in
-Section~\ref{sec:mass-test}. The comparison is restricted to
-$(F182M-F200W)$ versus F200W and $\epsilon_{\rm ff}=0.03$.
+\textcolor{blue}{Figures~\ref{fig:mass-cmd-low-sigma} and \ref{fig:mass-cmd-high-sigma} show representative seed-00 CMD evolution for the same mass and surface-density choices used in the cluster-mass ensemble comparison of Section~\ref{sec:mass-test}. These appendix figures are single-realization illustrations, whereas the spread curves in Figure~\ref{fig:mass-spread-evolution} average over all available seeds. The CMD sequences use $(F182M-F200W)$ versus F200W at $\epsilon_{\rm ff}=0.03$, with panels at 1, 5, 10, and 20 Myr.}
 
-These diagrams provide the visual counterpart to the spread evolution shown
-in Figure~\ref{fig:mass-spread-evolution}. At fixed cloud surface density,
-the more massive clusters remain distributed across a wider range of
-pre--main-sequence isochrones for a longer period of time. The characteristic
-broadening and subsequent contraction of the sequence therefore occur later
-as $M_{\rm cl}$ increases.
+\textcolor{blue}{These individual realizations provide a visual counterpart to the ensemble mean spread evolution in Figure~\ref{fig:mass-spread-evolution}. At fixed cloud surface density, the more massive clusters remain distributed across a wider range of pre--main-sequence isochrones for a longer period of time. The characteristic broadening and subsequent contraction of the sequence therefore tend to occur later as $M_{\rm cl}$ increases; individual seeds need not reproduce the exact ensemble mean at every snapshot.}
 
 \begin{figure*}
     \centering
     \includegraphics[width=1\linewidth]
     {science-images/cmd_evolution_f182m_f200w_sigma0p1.png}
-    \caption{Time evolution of the $(F182M-F200W)$ versus F200W CMD for representative $M_{\rm cl}=300$, $3000$, and $30000\,M_\odot$ simulations with $\epsilon_{\rm ff}=0.03$ and $\Sigma_{\rm cloud}=0.1\,{\rm g\,cm^{-2}}$. The more massive simulations form their stellar populations over longer absolute timescales, causing the CMD to remain broadly distributed across the pre--main-sequence isochrones for a correspondingly longer interval.}
+    \caption{\textcolor{blue}{Time evolution of seed-00 $(F182M-F200W)$ versus F200W CMDs for $M_{\rm cl}=300$, $3000$, and $30000\,M_\odot$, $\epsilon_{\rm ff}=0.03$, and $\Sigma_{\rm cloud}=0.1\,\mathrm{g\,cm^{-2}}$. Columns show 1, 5, 10, and 20 Myr, and rows correspond to increasing clump mass. The more massive clusters form stars over longer timescales, delaying the broadening and subsequent narrowing of their CMD sequences. These are individual realizations, not ensemble-averaged CMDs.}}
     \label{fig:mass-cmd-low-sigma}
 \end{figure*}
 
@@ -989,7 +973,7 @@ as $M_{\rm cl}$ increases.
     \centering
     \includegraphics[width=1\linewidth]
     {science-images/cmd_evolution_f182m_f200w_sigma1p0.png}
-    \caption{Same as Figure~\ref{fig:mass-cmd-low-sigma}, but for $\Sigma_{\rm cloud}=1.0\,{\rm g\,cm^{-2}}$. The absolute formation timescales are shorter than in the lower-surface-density models, but the same ordering with cluster mass remains visible: larger $M_{\rm cl}$ delays the evolution of the CMD and the time at which its largest vertical spread is reached.}
+    \caption{\textcolor{blue}{Same seed-00 CMD evolution sequence as Figure~\ref{fig:mass-cmd-low-sigma}, but for $\Sigma_{\rm cloud}=1.0\,\mathrm{g\,cm^{-2}}$. The absolute star-formation timescales are shorter than in the lower-surface-density models; larger clump masses nevertheless tend to delay the evolution and maximum vertical spread of the stellar population.}}
     \label{fig:mass-cmd-high-sigma}
 \end{figure*}
 
